@@ -1,0 +1,8 @@
+{
+	"group": "agents",
+	"kind": "exec",
+	"title": "Agentes: precisión",
+	"required": [
+		"accuracy"
+	]
+}

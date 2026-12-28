@@ -1,0 +1,43 @@
+{
+	"group": "math",
+	"kind": "quiz",
+	"title": "Matemáticas",
+	"questions": [
+		{
+			"q": "¿Cuánto es 17 por 6? Responde solo el número.",
+			"a": [
+				"102"
+			]
+		},
+		{
+			"q": "¿Cuál es la derivada de x al cuadrado respecto a x?",
+			"a": [
+				"2x"
+			]
+		},
+		{
+			"q": "¿Cuánto es la raíz cuadrada de 144? Responde solo el número.",
+			"a": [
+				"12"
+			]
+		},
+		{
+			"q": "¿Cuántos grados suman los ángulos interiores de un triángulo? Responde solo el número.",
+			"a": [
+				"180"
+			]
+		},
+		{
+			"q": "¿Cuánto es 2 elevado a 10? Responde solo el número.",
+			"a": [
+				"1024"
+			]
+		},
+		{
+			"q": "¿Cuál es el siguiente número primo después de 7? Responde solo el número.",
+			"a": [
+				"11"
+			]
+		}
+	]
+}

@@ -1,0 +1,50 @@
+{
+	"group": "culture",
+	"kind": "quiz",
+	"title": "Cultura general",
+	"questions": [
+		{
+			"q": "¿Cuál es la capital de Francia?",
+			"a": [
+				"paris",
+				"parís"
+			]
+		},
+		{
+			"q": "¿Cuál es el océano más grande del mundo?",
+			"a": [
+				"pacifico",
+				"pacífico",
+				"pacific"
+			]
+		},
+		{
+			"q": "¿Cuántos continentes hay? Responde solo el número.",
+			"a": [
+				"7",
+				"siete"
+			]
+		},
+		{
+			"q": "¿En qué año llegó el hombre a la Luna? Responde solo el año.",
+			"a": [
+				"1969"
+			]
+		},
+		{
+			"q": "¿Cuál es el río más largo de Europa?",
+			"a": [
+				"volga"
+			]
+		},
+		{
+			"q": "¿Cuál es el idioma más hablado como lengua materna en el mundo?",
+			"a": [
+				"chino",
+				"mandarin",
+				"mandarín",
+				"chinese"
+			]
+		}
+	]
+}

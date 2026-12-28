@@ -1,0 +1,46 @@
+{
+	"group": "lit",
+	"kind": "quiz",
+	"title": "Literatura",
+	"questions": [
+		{
+			"q": "¿Quién escribió Don Quijote de la Mancha?",
+			"a": [
+				"cervantes"
+			]
+		},
+		{
+			"q": "¿Quién escribió Cien años de soledad?",
+			"a": [
+				"garcia marquez",
+				"garcía márquez",
+				"gabo"
+			]
+		},
+		{
+			"q": "¿Quién escribió Hamlet?",
+			"a": [
+				"shakespeare"
+			]
+		},
+		{
+			"q": "¿Quién escribió La Odisea?",
+			"a": [
+				"homero",
+				"homer"
+			]
+		},
+		{
+			"q": "¿Quién escribió 1984?",
+			"a": [
+				"orwell"
+			]
+		},
+		{
+			"q": "¿Quién escribió La Divina Comedia?",
+			"a": [
+				"dante"
+			]
+		}
+	]
+}

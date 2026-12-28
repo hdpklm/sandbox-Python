@@ -1,0 +1,40 @@
+{
+	"group": "gen3d",
+	"kind": "exec",
+	"title": "Generación 3D: objetos por minuto",
+	"required": [
+		"rate"
+	],
+	"prompts": [
+		{
+			"title": "Taza (foto)",
+			"image": "3d_taza.png",
+			"default": true
+		},
+		{
+			"title": "Esfera (foto)",
+			"image": "3d_esfera.png",
+			"default": true
+		},
+		{
+			"title": "Casa (foto)",
+			"image": "3d_casa.png",
+			"default": true
+		},
+		{
+			"title": "Coche deportivo (texto)",
+			"prompt": "a red sports car",
+			"default": true
+		},
+		{
+			"title": "Silla de madera (texto)",
+			"prompt": "a wooden chair",
+			"default": true
+		},
+		{
+			"title": "Taza de cerámica (texto)",
+			"prompt": "a ceramic coffee mug",
+			"default": true
+		}
+	]
+}

@@ -1,0 +1,24 @@
+{
+	"group": "stt",
+	"kind": "exec",
+	"title": "Speech to Text: veces tiempo real",
+	"required": [
+		"rate"
+	],
+	"prompts": [
+		{
+			"title": "Lectura en español",
+			"lang": "es",
+			"audio": "es.wav",
+			"default": true,
+			"prompt": "Hoy es un buen día para probar el reconocimiento de voz. Vamos a leer varias frases con calma para medir cuánto tarda el motor en transcribir el audio. La ciudad despierta lentamente mientras los primeros trenes cruzan el puente sobre el río. Mañana revisaremos los resultados del experimento con todo el equipo de trabajo."
+		},
+		{
+			"title": "Reading in English",
+			"lang": "en",
+			"audio": "en.wav",
+			"default": true,
+			"prompt": "Today is a good day to test speech recognition. We will read several sentences slowly to measure how long the engine takes to transcribe the audio. The city wakes up slowly while the first trains cross the bridge over the river. Tomorrow we will review the results of the experiment with the whole team."
+		}
+	]
+}

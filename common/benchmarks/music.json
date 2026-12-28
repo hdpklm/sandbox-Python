@@ -1,0 +1,47 @@
+{
+	"group": "music",
+	"kind": "quiz",
+	"title": "Música",
+	"questions": [
+		{
+			"q": "¿Cuántas notas tiene la escala musical occidental básica? Responde solo el número.",
+			"a": [
+				"7",
+				"siete"
+			]
+		},
+		{
+			"q": "¿Cuántas cuerdas tiene una guitarra estándar? Responde solo el número.",
+			"a": [
+				"6",
+				"seis"
+			]
+		},
+		{
+			"q": "¿Quién compuso la Quinta Sinfonía en do menor?",
+			"a": [
+				"beethoven"
+			]
+		},
+		{
+			"q": "¿Cómo se llama el instrumento de teclado del que dependen las teclas blancas y negras?",
+			"a": [
+				"piano"
+			]
+		},
+		{
+			"q": "¿Qué significa forte en una partitura?",
+			"a": [
+				"fuerte",
+				"loud"
+			]
+		},
+		{
+			"q": "¿Cuántos tiempos tiene un compás de 4/4? Responde solo el número.",
+			"a": [
+				"4",
+				"cuatro"
+			]
+		}
+	]
+}

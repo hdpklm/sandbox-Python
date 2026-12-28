@@ -1,0 +1,8 @@
+{
+	"group": "sttq",
+	"kind": "exec",
+	"title": "Calidad STT",
+	"required": [
+		"pass"
+	]
+}

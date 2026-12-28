@@ -1,0 +1,48 @@
+{
+	"group": "eng",
+	"kind": "quiz",
+	"title": "Ingeniería",
+	"questions": [
+		{
+			"q": "¿Qué ley relaciona tensión, corriente y resistencia?",
+			"a": [
+				"ohm"
+			]
+		},
+		{
+			"q": "¿En qué unidad se mide la potencia eléctrica?",
+			"a": [
+				"vatio",
+				"watt"
+			]
+		},
+		{
+			"q": "¿Qué material es mejor conductor eléctrico: cobre o goma?",
+			"a": [
+				"cobre",
+				"copper"
+			]
+		},
+		{
+			"q": "¿Qué mide un amperímetro?",
+			"a": [
+				"corriente",
+				"intensidad",
+				"amper"
+			]
+		},
+		{
+			"q": "¿Qué es CAD en ingeniería? Responde las siglas en inglés desarrolladas.",
+			"a": [
+				"computer aided design",
+				"computer-aided design"
+			]
+		},
+		{
+			"q": "¿Cuál es la unidad de fuerza en el SI?",
+			"a": [
+				"newton"
+			]
+		}
+	]
+}

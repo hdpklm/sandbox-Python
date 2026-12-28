@@ -1,0 +1,8 @@
+{
+	"group": "imgq",
+	"kind": "exec",
+	"title": "Calidad de imagen",
+	"required": [
+		"pass"
+	]
+}

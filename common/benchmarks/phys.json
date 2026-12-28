@@ -1,0 +1,52 @@
+{
+	"group": "phys",
+	"kind": "quiz",
+	"title": "Física",
+	"questions": [
+		{
+			"q": "¿Cuál es la velocidad de la luz en el vacío aproximada en km/s? Responde solo el número.",
+			"a": [
+				"300000",
+				"299792",
+				"3e5",
+				"3 x 10"
+			]
+		},
+		{
+			"q": "¿Quién formuló la ley de la gravitación universal?",
+			"a": [
+				"newton"
+			]
+		},
+		{
+			"q": "¿Qué magnitud se mide en julios?",
+			"a": [
+				"energia",
+				"energía",
+				"trabajo"
+			]
+		},
+		{
+			"q": "¿Cuál es la aceleración de la gravedad en la Tierra en m/s²? Responde solo el número aproximado.",
+			"a": [
+				"9.8",
+				"9,8",
+				"9.81",
+				"9,81"
+			]
+		},
+		{
+			"q": "¿Qué partícula tiene carga negativa en el átomo?",
+			"a": [
+				"electron",
+				"electrón"
+			]
+		},
+		{
+			"q": "¿Cómo se llama el cero absoluto en kelvin? Responde solo el número.",
+			"a": [
+				"0"
+			]
+		}
+	]
+}

@@ -1,0 +1,4786 @@
+{
+	"version": "2.3.5",
+	"description": "Catálogo oficial de motores y modelos que el Sandbox puede instalar; el Sandbox guarda una copia idéntica de este archivo. categories: categorías y formatos de salida. models_catalog: modelo -> quantizations -> cuantización (\"default\" si no tiene) -> nombre instalable. GET /api/sandbox/catalog entrega este archivo tal cual.",
+	"categories": [
+		{
+			"id": "3d_cad",
+			"name": "3D & Diseño CAD",
+			"icon": "📐",
+			"description": "Modelado tridimensional, mallas poligonales y geometría CAD para fabricación aditiva y prototipado",
+			"formats": [
+				{
+					"ext": "stl",
+					"name": "STL (Stereolithography)",
+					"mime": "model/stl",
+					"description": "Malla triangular estándar para impresión 3D y mecanizado CNC",
+					"default_engine": "shap-e",
+					"supported_engines": [
+						"shap-e",
+						"hunyuan3d",
+						"triposr"
+					],
+					"recommended_models": [
+						"openai/shap-e",
+						"tencent/Hunyuan3D-2mini",
+						"TripoSR-FP16"
+					],
+					"parameters": {
+						"resolution": {
+							"label": "Resolución de Malla",
+							"type": "select",
+							"options": [
+								"low",
+								"medium",
+								"high",
+								"ultra"
+							],
+							"default": "medium"
+						},
+						"facets_fn": {
+							"label": "Facetado ($fn)",
+							"type": "number",
+							"default": 64,
+							"min": 16,
+							"max": 256
+						},
+						"output_scale": {
+							"label": "Escala (mm)",
+							"type": "number",
+							"default": 1.0,
+							"step": 0.1
+						}
+					}
+				},
+				{
+					"ext": "obj",
+					"name": "OBJ (Wavefront 3D)",
+					"mime": "model/obj",
+					"description": "Malla geométrica 3D con coordenadas UV de mapeo de textura y normales",
+					"default_engine": "shap-e",
+					"supported_engines": [
+						"shap-e",
+						"hunyuan3d",
+						"triposr"
+					],
+					"recommended_models": [
+						"openai/shap-e",
+						"tencent/Hunyuan3D-2mini",
+						"TripoSR-FP16"
+					],
+					"parameters": {
+						"export_normals": {
+							"label": "Exportar Normales",
+							"type": "boolean",
+							"default": true
+						},
+						"export_uv": {
+							"label": "Mapeo UV Textura",
+							"type": "boolean",
+							"default": true
+						},
+						"geometry_decimation": {
+							"label": "Decimación de Caras (%)",
+							"type": "number",
+							"default": 100,
+							"min": 10,
+							"max": 100
+						}
+					}
+				},
+				{
+					"ext": "ply",
+					"name": "PLY (Stanford Triangle Format)",
+					"mime": "model/ply",
+					"description": "Almacenamiento de nubes de puntos y mallas escaneadas en 3D",
+					"default_engine": "shap-e",
+					"supported_engines": [
+						"shap-e",
+						"hunyuan3d",
+						"triposr"
+					],
+					"recommended_models": [
+						"openai/shap-e",
+						"tencent/Hunyuan3D-2mini",
+						"TripoSR-FP16"
+					],
+					"parameters": {
+						"point_density": {
+							"label": "Densidad de Puntos",
+							"type": "select",
+							"options": [
+								"standard",
+								"dense",
+								"sparse"
+							],
+							"default": "standard"
+						}
+					}
+				},
+				{
+					"ext": "scad",
+					"name": "SCAD (Script OpenSCAD)",
+					"mime": "application/x-openscad",
+					"description": "Script paramétrico de modelado geométrico por código",
+					"default_engine": "openscad_llm",
+					"supported_engines": [
+						"openscad_llm",
+						"llama.cpp",
+						"ollama"
+					],
+					"recommended_models": [
+						"DeepSeek-CAD-Coder.gguf",
+						"Qwen2.5-Coder-7B.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"strict_math": {
+							"label": "Validación Geométrica Estricta",
+							"type": "boolean",
+							"default": true
+						}
+					}
+				},
+				{
+					"ext": "step",
+					"name": "STEP / STP (CAD Sólido)",
+					"mime": "application/step",
+					"description": "Estándar geométrico B-Rep paramétrico para ingeniería mecánica (SolidWorks, Inventor, Fusion360)",
+					"default_engine": "cadquery_llm",
+					"supported_engines": [
+						"cadquery_llm",
+						"freecad_headless",
+						"openscad_llm",
+						"ollama"
+					],
+					"recommended_models": [
+						"DeepSeek-Coder-33B-CAD.gguf",
+						"Qwen2.5-Coder-7B-STEP.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"tolerance": {
+							"label": "Tolerancia de Empalme (mm)",
+							"type": "number",
+							"default": 0.001,
+							"step": 0.0001
+						},
+						"protocol": {
+							"label": "Protocolo STEP",
+							"type": "select",
+							"options": [
+								"AP203",
+								"AP214",
+								"AP242"
+							],
+							"default": "AP214"
+						}
+					}
+				},
+				{
+					"ext": "gltf",
+					"name": "glTF / GLB (3D Web & Juegos)",
+					"mime": "model/gltf-binary",
+					"description": "Transmisión y renderizado 3D en tiempo real para navegadores web y motores de juego",
+					"default_engine": "shap-e",
+					"supported_engines": [
+						"shap-e",
+						"hunyuan3d",
+						"triposr"
+					],
+					"recommended_models": [
+						"openai/shap-e",
+						"tencent/Hunyuan3D-2mini",
+						"TripoSR-FP16"
+					],
+					"parameters": {
+						"draco_compression": {
+							"label": "Compresión Draco",
+							"type": "boolean",
+							"default": true
+						},
+						"binary_format": {
+							"label": "Empaquetar como GLB Binario",
+							"type": "boolean",
+							"default": true
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "documents",
+			"name": "Documentos & Ofimática",
+			"icon": "📄",
+			"description": "Generación automatizada de informes ejecutivos, presentaciones, memorias y documentos estructurados",
+			"formats": [
+				{
+					"ext": "pdf",
+					"name": "PDF (Portable Document Format)",
+					"mime": "application/pdf",
+					"description": "Documentos portátiles formateados con tipografía vectorial, gráficos y tablas",
+					"default_engine": "reportlab_llm",
+					"supported_engines": [
+						"reportlab_llm",
+						"typst_compiler",
+						"weasyprint_html",
+						"pandoc_latex",
+						"ollama"
+					],
+					"recommended_models": [
+						"Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+						"Qwen2.5-7B-Instruct.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"page_size": {
+							"label": "Tamaño de Página",
+							"type": "select",
+							"options": [
+								"A4",
+								"Letter",
+								"Legal"
+							],
+							"default": "A4"
+						},
+						"orientation": {
+							"label": "Orientación",
+							"type": "select",
+							"options": [
+								"portrait",
+								"landscape"
+							],
+							"default": "portrait"
+						},
+						"include_page_numbers": {
+							"label": "Numerar Páginas",
+							"type": "boolean",
+							"default": true
+						}
+					}
+				},
+				{
+					"ext": "pptx",
+					"name": "PPTX (Presentación PowerPoint)",
+					"mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+					"description": "Diapositivas ejecutivas con esquemas visuales, viñetas, tablas y elementos destacados",
+					"default_engine": "python_pptx_llm",
+					"supported_engines": [
+						"python_pptx_llm",
+						"marp_slides",
+						"reveal_js",
+						"ollama"
+					],
+					"recommended_models": [
+						"Qwen2.5-7B-Instruct.gguf",
+						"Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"slide_theme": {
+							"label": "Tema de Diapositiva",
+							"type": "select",
+							"options": [
+								"modern_dark",
+								"corporate_blue",
+								"minimal_light",
+								"tech_emerald",
+								"executive_brief"
+							],
+							"default": "corporate_blue"
+						},
+						"target_slides": {
+							"label": "Número Objetivo de Slides",
+							"type": "number",
+							"default": 6,
+							"min": 1,
+							"max": 30
+						},
+						"aspect_ratio": {
+							"label": "Proporción",
+							"type": "select",
+							"options": [
+								"16:9",
+								"16:10",
+								"4:3"
+							],
+							"default": "16:9"
+						}
+					}
+				},
+				{
+					"ext": "docx",
+					"name": "DOCX (Documento Microsoft Word)",
+					"mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+					"description": "Documentos corporativos y técnicos con estilos normalizados, tabla de contenido y metadatos",
+					"default_engine": "python_docx_llm",
+					"supported_engines": [
+						"python_docx_llm",
+						"pandoc_markdown",
+						"ollama"
+					],
+					"recommended_models": [
+						"Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+						"Mistral-7B-Instruct-v0.3.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"toc": {
+							"label": "Generar Índice / TOC",
+							"type": "boolean",
+							"default": true
+						},
+						"style_template": {
+							"label": "Plantilla Tipográfica",
+							"type": "select",
+							"options": [
+								"academic",
+								"corporate",
+								"executive_brief"
+							],
+							"default": "corporate"
+						}
+					}
+				},
+				{
+					"ext": "tex",
+					"name": "TEX (Documento LaTeX)",
+					"mime": "application/x-tex",
+					"description": "Artículos académicos y matemáticos con bibliografía BibTeX y numeración formal",
+					"default_engine": "pandoc_latex",
+					"supported_engines": [
+						"pandoc_latex",
+						"tectonic_engine",
+						"ollama"
+					],
+					"recommended_models": [
+						"Qwen2.5-7B-Instruct.gguf",
+						"DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"doc_class": {
+							"label": "Clase de Documento",
+							"type": "select",
+							"options": [
+								"article",
+								"report",
+								"book",
+								"beamer"
+							],
+							"default": "article"
+						}
+					}
+				},
+				{
+					"ext": "xlsx",
+					"name": "XLSX (Hojas de Cálculo Excel)",
+					"mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+					"description": "Libros de cálculo con fórmulas automáticas, tablas dinámicas y gráficos de análisis",
+					"default_engine": "openpyxl_llm",
+					"supported_engines": [
+						"openpyxl_llm",
+						"pandas_engine",
+						"ollama"
+					],
+					"recommended_models": [
+						"Qwen2.5-Coder-7B.gguf",
+						"DeepSeek-Coder-V2-Lite.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"apply_formatting": {
+							"label": "Formato de Celdas y Colores",
+							"type": "boolean",
+							"default": true
+						},
+						"include_summary_sheet": {
+							"label": "Pestaña de Resumen / KPIs",
+							"type": "boolean",
+							"default": true
+						}
+					}
+				},
+				{
+					"ext": "md",
+					"name": "MD (Markdown Estructurado)",
+					"mime": "text/markdown",
+					"description": "Texto enriquecido ligero con bloques de código, tablas y diagramas Mermaid",
+					"default_engine": "ollama",
+					"supported_engines": [
+						"ollama",
+						"llama.cpp",
+						"vllm"
+					],
+					"recommended_models": [
+						"Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+						"Qwen2.5-7B-Instruct.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"mermaid_diagrams": {
+							"label": "Permitir Diagramas Mermaid",
+							"type": "boolean",
+							"default": true
+						},
+						"gfm_tables": {
+							"label": "Tablas GitHub Flavored",
+							"type": "boolean",
+							"default": true
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "images",
+			"name": "Imágenes & Gráficos",
+			"icon": "🖼️",
+			"description": "Síntesis de imágenes fotorrealistas, ilustraciones, arte digital y gráficos vectoriales",
+			"formats": [
+				{
+					"ext": "png",
+					"name": "PNG (Raster sin Pérdida)",
+					"mime": "image/png",
+					"description": "Imagen en mapa de bits de alta fidelidad con canal alfa de transparencia",
+					"default_engine": "diffusers",
+					"supported_engines": [
+						"diffusers"
+					],
+					"recommended_models": [
+						"stabilityai/sd-turbo",
+						"stabilityai/sdxl-turbo",
+						"black-forest-labs/FLUX.1-schnell"
+					],
+					"parameters": {
+						"resolution": {
+							"label": "Resolución (WxH)",
+							"type": "select",
+							"options": [
+								"512x512",
+								"768x768",
+								"1024x1024",
+								"1280x720"
+							],
+							"default": "1024x1024"
+						},
+						"steps": {
+							"label": "Pasos de Difusión",
+							"type": "number",
+							"default": 20,
+							"min": 4,
+							"max": 50
+						},
+						"cfg_scale": {
+							"label": "CFG / Guidance Scale",
+							"type": "number",
+							"default": 7.0,
+							"step": 0.5,
+							"min": 1.0,
+							"max": 20.0
+						},
+						"sampler": {
+							"label": "Muestreador",
+							"type": "select",
+							"options": [
+								"euler_a",
+								"dpmpp_2m",
+								"ddim"
+							],
+							"default": "euler_a"
+						}
+					}
+				},
+				{
+					"ext": "webp",
+					"name": "WEBP (Optimizado Web)",
+					"mime": "image/webp",
+					"description": "Formato de imagen ultraligero con compresión moderna con y sin pérdida",
+					"default_engine": "diffusers",
+					"supported_engines": [
+						"diffusers"
+					],
+					"recommended_models": [
+						"stabilityai/sd-turbo",
+						"stabilityai/sdxl-turbo",
+						"black-forest-labs/FLUX.1-schnell"
+					],
+					"parameters": {
+						"quality": {
+							"label": "Calidad (%)",
+							"type": "number",
+							"default": 90,
+							"min": 50,
+							"max": 100
+						}
+					}
+				},
+				{
+					"ext": "svg",
+					"name": "SVG (Gráfico Vectorial)",
+					"mime": "image/svg+xml",
+					"description": "Gráfico vectorial escalable con trazados matemáticos, logotipos e iconos",
+					"default_engine": "ollama",
+					"supported_engines": [
+						"ollama",
+						"llama.cpp",
+						"cairosvg"
+					],
+					"recommended_models": [
+						"Qwen2.5-Coder-7B.gguf",
+						"Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"viewbox_size": {
+							"label": "Tamaño ViewBox",
+							"type": "select",
+							"options": [
+								"512x512",
+								"800x600",
+								"1920x1080"
+							],
+							"default": "512x512"
+						},
+						"vector_optimization": {
+							"label": "Optimizar Trazados (SVGO)",
+							"type": "boolean",
+							"default": true
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "video",
+			"name": "Vídeo & Animación",
+			"icon": "🎬",
+			"description": "Generación de secuencias temporales, clips cinemáticos y animaciones",
+			"formats": [
+				{
+					"ext": "mp4",
+					"name": "MP4 (H.264 / AVC)",
+					"mime": "video/mp4",
+					"description": "Vídeo comprimido estándar compatible con navegadores, móviles y reproductores",
+					"default_engine": "diffusers",
+					"supported_engines": [
+						"diffusers",
+						"cogvideo_local",
+						"svd_diffusers"
+					],
+					"recommended_models": [
+						"damo-vilab/text-to-video-ms-1.7b",
+						"cerspense/zeroscope_v2_576w",
+						"THUDM/CogVideoX-2b"
+					],
+					"parameters": {
+						"fps": {
+							"label": "Fotogramas por Segundo (FPS)",
+							"type": "select",
+							"options": [
+								"12",
+								"16",
+								"24",
+								"30"
+							],
+							"default": "24"
+						},
+						"num_frames": {
+							"label": "Total de Fotogramas",
+							"type": "number",
+							"default": 48,
+							"min": 16,
+							"max": 120
+						},
+						"resolution": {
+							"label": "Resolución",
+							"type": "select",
+							"options": [
+								"480x272",
+								"720x480",
+								"1024x576"
+							],
+							"default": "720x480"
+						}
+					}
+				},
+				{
+					"ext": "gif",
+					"name": "GIF (Animación Ligera)",
+					"mime": "image/gif",
+					"description": "Animaciones en bucle ideales para visualizaciones rápidas en web",
+					"default_engine": "diffusers",
+					"supported_engines": [
+						"diffusers",
+						"animatediff_engine"
+					],
+					"recommended_models": [
+						"damo-vilab/text-to-video-ms-1.7b",
+						"cerspense/zeroscope_v2_576w",
+						"ByteDance/AnimateDiff-Lightning"
+					],
+					"parameters": {
+						"fps": {
+							"label": "FPS Animación",
+							"type": "number",
+							"default": 10,
+							"min": 5,
+							"max": 20
+						},
+						"loop": {
+							"label": "Bucle Infinito",
+							"type": "boolean",
+							"default": true
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "audio",
+			"name": "Audio & Voz",
+			"icon": "🎙️",
+			"description": "Síntesis de voz (TTS), transcripción fonética (STT) y generación de efectos o música",
+			"formats": [
+				{
+					"ext": "wav",
+					"name": "WAV (PCM Lineal sin Pérdida)",
+					"mime": "audio/wav",
+					"description": "Audio de máxima fidelidad acústica para producción y entrenamiento",
+					"default_engine": "transformers",
+					"supported_engines": [
+						"transformers",
+						"whisper_tts",
+						"kokoro_engine",
+						"bark_engine"
+					],
+					"recommended_models": [
+						"facebook/mms-tts-spa",
+						"facebook/mms-tts-eng",
+						"suno/bark-small",
+						"Kokoro-82M-v0.19.gguf"
+					],
+					"parameters": {
+						"sample_rate": {
+							"label": "Frecuencia de Muestreo (Hz)",
+							"type": "select",
+							"options": [
+								"16000",
+								"22050",
+								"24000",
+								"44100"
+							],
+							"default": "24000"
+						},
+						"voice_preset": {
+							"label": "Voz / Timbre",
+							"type": "select",
+							"options": [
+								"narrator_es",
+								"conversational_en",
+								"expert_female",
+								"deep_male"
+							],
+							"default": "conversational_en"
+						}
+					}
+				},
+				{
+					"ext": "flac",
+					"name": "FLAC (Lossless Audio)",
+					"mime": "audio/flac",
+					"description": "Compresión acústica sin pérdida para audio de estudio y transcripción",
+					"default_engine": "transformers",
+					"supported_engines": [
+						"transformers",
+						"whisper_tts",
+						"kokoro_engine"
+					],
+					"recommended_models": [
+						"facebook/mms-tts-spa",
+						"facebook/mms-tts-eng",
+						"suno/bark-small",
+						"Kokoro-82M-v0.19.gguf"
+					],
+					"parameters": {
+						"compression_level": {
+							"label": "Nivel de Compresión (0-8)",
+							"type": "number",
+							"default": 5,
+							"min": 0,
+							"max": 8
+						}
+					}
+				},
+				{
+					"ext": "mp3",
+					"name": "MP3 (MPEG Audio Layer III)",
+					"mime": "audio/mpeg",
+					"description": "Audio comprimido eficiente para streaming y distribución ligera",
+					"default_engine": "transformers",
+					"supported_engines": [
+						"transformers",
+						"kokoro_engine",
+						"xtts_v2"
+					],
+					"recommended_models": [
+						"facebook/mms-tts-spa",
+						"facebook/mms-tts-eng",
+						"suno/bark-small",
+						"Kokoro-82M-v0.19.gguf"
+					],
+					"parameters": {
+						"bitrate": {
+							"label": "Tasa de Bits (kbps)",
+							"type": "select",
+							"options": [
+								"64",
+								"128",
+								"192",
+								"320"
+							],
+							"default": "128"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "text_code",
+			"name": "Texto, Código & Datos",
+			"icon": "💻",
+			"description": "Generación de código fuente, razonamiento lógico, scripts y formatos de intercambio de datos",
+			"formats": [
+				{
+					"ext": "json",
+					"name": "JSON (JavaScript Object Notation)",
+					"mime": "application/json",
+					"description": "Estructuras de datos serializadas para APIs y esquemas validados",
+					"default_engine": "ollama",
+					"supported_engines": [
+						"ollama",
+						"llama.cpp",
+						"vllm"
+					],
+					"recommended_models": [
+						"Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+						"Qwen2.5-Coder-7B.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"json_schema_enforce": {
+							"label": "Forzar Gramática JSON Estricta",
+							"type": "boolean",
+							"default": true
+						},
+						"indent": {
+							"label": "Espacios de Indentación",
+							"type": "number",
+							"default": 2,
+							"min": 0,
+							"max": 4
+						}
+					}
+				},
+				{
+					"ext": "py",
+					"name": "Python Script (.py)",
+					"mime": "text/x-python",
+					"description": "Código Python ejecutable, pipelines de análisis y automatizaciones",
+					"default_engine": "ollama",
+					"supported_engines": [
+						"ollama",
+						"llama.cpp"
+					],
+					"recommended_models": [
+						"Qwen2.5-Coder-7B.gguf",
+						"DeepSeek-Coder-V2-Lite.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"type_hints": {
+							"label": "Incluir Type Hints PEP 484",
+							"type": "boolean",
+							"default": true
+						},
+						"include_tests": {
+							"label": "Generar Unit Tests (pytest)",
+							"type": "boolean",
+							"default": true
+						}
+					}
+				},
+				{
+					"ext": "sql",
+					"name": "Consultas SQL (.sql)",
+					"mime": "application/sql",
+					"description": "Consultas relacionales, esquemas DDL e índices optimizados",
+					"default_engine": "ollama",
+					"supported_engines": [
+						"ollama",
+						"llama.cpp"
+					],
+					"recommended_models": [
+						"Qwen2.5-Coder-7B.gguf",
+						"Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+						"qwen2.5-coder:3b",
+						"llama3.2:1b"
+					],
+					"parameters": {
+						"dialect": {
+							"label": "Dialecto SQL",
+							"type": "select",
+							"options": [
+								"PostgreSQL",
+								"MySQL",
+								"SQLite",
+								"DuckDB"
+							],
+							"default": "PostgreSQL"
+						}
+					}
+				},
+				{
+					"ext": "txt",
+					"name": "Chat & Diálogo Texto (.txt)",
+					"mime": "text/plain",
+					"description": "Diálogo conversacional directo, respuestas textuales y razonamiento general",
+					"default_engine": "ollama",
+					"supported_engines": [
+						"ollama",
+						"llama.cpp"
+					],
+					"recommended_models": [
+						"Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+						"Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+						"DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf"
+					],
+					"parameters": {
+						"temperature": {
+							"label": "Temperatura Creativa",
+							"type": "number",
+							"default": 0.7,
+							"min": 0,
+							"max": 1
+						}
+					}
+				}
+			]
+		}
+	],
+	"engines_catalog": {
+		"ollama": {
+			"name": "Ollama (Servidor Local)",
+			"category": "text_code",
+			"url": "https://github.com/ollama/ollama.git",
+			"size": "1.7 GB",
+			"requires": {
+				"notes": "Binario precompilado de Ollama (sin lenguaje ni librerías aparte); el benchmark usa su API HTTP."
+			},
+			"offload": true
+		},
+		"llama.cpp": {
+			"name": "llama.cpp (Motor C++)",
+			"category": "text_code",
+			"url": "https://github.com/ggerganov/llama.cpp.git",
+			"size": "45 MB",
+			"requires": {
+				"notes": "Se compila desde el código con cmake y un compilador C++ (receta setup.sh); el benchmark usa su ejecutable."
+			}
+		},
+		"openscad_llm": {
+			"name": "OpenSCAD LLM (CAD 3D)",
+			"category": "3d_cad",
+			"url": "https://github.com/openscad/openscad.git",
+			"size": "35 MB",
+			"requires": {
+				"notes": "El benchmark CAD lo hace el modelo servido por Ollama; OpenSCAD solo valida el código."
+			}
+		},
+		"triposr": {
+			"name": "TripoSR (Reconstrucción 3D)",
+			"category": "3d_cad",
+			"url": "https://github.com/VAST-AI-Research/TripoSR.git",
+			"size": "Python / PyTorch",
+			"pip": [
+				"torch",
+				"omegaconf",
+				"einops",
+				"transformers",
+				"trimesh",
+				"huggingface-hub",
+				"scikit-image",
+				"Pillow"
+			],
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"torch==2.5.1",
+					"numpy==1.26.4",
+					"Pillow==10.4.0",
+					"safetensors==0.4.5",
+					"huggingface-hub==0.26.5",
+					"tqdm==4.67.1",
+					"PyYAML==6.0.2",
+					"transformers==4.46.3",
+					"tokenizers==0.20.3",
+					"accelerate==1.2.1",
+					"sentencepiece==0.2.0",
+					"protobuf==5.29.2",
+					"omegaconf==2.3.0",
+					"einops==0.8.0",
+					"trimesh==4.5.3",
+					"scikit-image==0.24.0",
+					"imageio==2.36.1"
+				]
+			}
+		},
+		"reportlab_llm": {
+			"name": "ReportLab (Generador PDF)",
+			"category": "documents",
+			"url": "https://github.com/MrBitBucket/reportlab-mirror.git",
+			"size": "12 MB",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"reportlab==4.2.5"
+				]
+			}
+		},
+		"python_pptx_llm": {
+			"name": "python-pptx (Presentaciones)",
+			"category": "documents",
+			"url": "https://github.com/scanny/python-pptx.git",
+			"size": "10 MB",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"python-pptx==1.0.2"
+				]
+			}
+		},
+		"sd.cpp": {
+			"name": "sd.cpp (Difusión de Imágenes C++)",
+			"category": "images",
+			"url": "https://github.com/leejet/stable-diffusion.cpp.git",
+			"size": "50 MB",
+			"release": {
+				"github": "leejet/stable-diffusion.cpp",
+				"program": "sd-cli",
+				"assets": {
+					"win32-x86_64": "-bin-win-vulkan-x64\\.zip$",
+					"linux-x86_64": "-bin-Linux-Ubuntu-[0-9.]+-x86_64-vulkan\\.zip$",
+					"darwin-arm64": "-bin-Darwin-macOS-.*-arm64\\.zip$"
+				}
+			},
+			"requires": {
+				"notes": "Ejecutable precompilado de su release de GitHub (sd-cli); el benchmark solo usa la librería estándar de Python."
+			}
+		},
+		"cogvideo_local": {
+			"name": "CogVideoX (Generador Vídeo)",
+			"category": "video",
+			"url": "https://github.com/THUDM/CogVideo.git",
+			"size": "Python GPU",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"torch==2.5.1",
+					"numpy==1.26.4",
+					"Pillow==10.4.0",
+					"safetensors==0.4.5",
+					"huggingface-hub==0.26.5",
+					"tqdm==4.67.1",
+					"PyYAML==6.0.2",
+					"transformers==4.46.3",
+					"tokenizers==0.20.3",
+					"accelerate==1.2.1",
+					"sentencepiece==0.2.0",
+					"protobuf==5.29.2",
+					"diffusers==0.32.2",
+					"ftfy==6.3.1",
+					"imageio==2.36.1",
+					"imageio-ffmpeg==0.6.0"
+				]
+			},
+			"offload": true
+		},
+		"whisper_tts": {
+			"name": "whisper.cpp (Voz y Transcripción)",
+			"category": "audio",
+			"url": "https://github.com/ggerganov/whisper.cpp.git",
+			"size": "40 MB",
+			"requires": {
+				"notes": "whisper.cpp se compila desde el código con cmake y un compilador C++; el benchmark usa su ejecutable."
+			}
+		},
+		"kokoro_engine": {
+			"name": "Kokoro TTS (Síntesis de Audio)",
+			"category": "audio",
+			"url": "https://github.com/hexgrad/kokoro.git",
+			"size": "320 MB",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"kokoro-onnx==0.4.9",
+					"onnxruntime==1.20.1",
+					"soundfile==0.12.1",
+					"numpy==2.2.1",
+					"psutil==6.1.1"
+				]
+			}
+		},
+		"transformers": {
+			"name": "Transformers (Audio & Speech TTS)",
+			"category": "audio",
+			"url": "https://github.com/huggingface/transformers.git",
+			"size": "Python / Audio",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"torch==2.5.1",
+					"numpy==1.26.4",
+					"Pillow==10.4.0",
+					"safetensors==0.4.5",
+					"huggingface-hub==0.26.5",
+					"tqdm==4.67.1",
+					"PyYAML==6.0.2",
+					"transformers==4.46.3",
+					"tokenizers==0.20.3",
+					"accelerate==1.2.1",
+					"sentencepiece==0.2.0",
+					"protobuf==5.29.2",
+					"torchaudio==2.5.1",
+					"scipy==1.14.1",
+					"soundfile==0.12.1",
+					"psutil==6.1.1"
+				]
+			}
+		},
+		"vllm": {
+			"name": "vLLM (Servidor de inferencia)",
+			"category": "text_code",
+			"url": "https://github.com/vllm-project/vllm.git",
+			"size": "",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"vllm==0.6.6.post1"
+				],
+				"notes": "Solo Linux x86_64 con GPU NVIDIA (CUDA)."
+			}
+		},
+		"diffusers": {
+			"name": "Diffusers (Imagen y vídeo con PyTorch)",
+			"category": "images",
+			"url": "https://github.com/huggingface/diffusers.git",
+			"size": "Python / PyTorch",
+			"pip": [
+				"torch",
+				"diffusers",
+				"transformers",
+				"accelerate",
+				"safetensors",
+				"sentencepiece",
+				"protobuf",
+				"ftfy"
+			],
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"torch==2.5.1",
+					"numpy==1.26.4",
+					"Pillow==10.4.0",
+					"safetensors==0.4.5",
+					"huggingface-hub==0.26.5",
+					"tqdm==4.67.1",
+					"PyYAML==6.0.2",
+					"transformers==4.46.3",
+					"tokenizers==0.20.3",
+					"accelerate==1.2.1",
+					"sentencepiece==0.2.0",
+					"protobuf==5.29.2",
+					"diffusers==0.32.2",
+					"ftfy==6.3.1",
+					"imageio==2.36.1",
+					"imageio-ffmpeg==0.6.0"
+				]
+			},
+			"offload": true
+		},
+		"piper-onnx": {
+			"name": "Piper (TTS ONNX)",
+			"category": "audio",
+			"url": "https://github.com/rhasspy/piper.git",
+			"size": "Python / ONNX",
+			"pip": [
+				"piper-tts"
+			],
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"piper-tts==1.2.0",
+					"onnxruntime==1.20.1",
+					"numpy==1.26.4",
+					"psutil==6.1.1"
+				],
+				"notes": "piper-phonemize solo tiene versión para Linux (x86_64 y ARM)."
+			}
+		},
+		"onnx-runtime": {
+			"name": "ONNX Runtime",
+			"category": "audio",
+			"url": "https://github.com/thewh1teagle/kokoro-onnx.git",
+			"size": "Python / ONNX",
+			"pip": [
+				"onnxruntime",
+				"kokoro-onnx",
+				"soundfile"
+			],
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"kokoro-onnx==0.4.9",
+					"onnxruntime==1.20.1",
+					"soundfile==0.12.1",
+					"numpy==2.2.1",
+					"psutil==6.1.1"
+				]
+			}
+		},
+		"pytorch": {
+			"name": "PyTorch",
+			"category": "audio",
+			"url": "https://github.com/pytorch/pytorch.git",
+			"size": "Python / GPU",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"torch==2.5.1",
+					"numpy==1.26.4",
+					"Pillow==10.4.0",
+					"safetensors==0.4.5",
+					"huggingface-hub==0.26.5",
+					"tqdm==4.67.1",
+					"PyYAML==6.0.2",
+					"torchvision==0.20.1",
+					"torchaudio==2.5.1"
+				]
+			}
+		},
+		"whisper.cpp": {
+			"name": "whisper.cpp (Windows x64, compilado)",
+			"category": "audio",
+			"url": "https://github.com/ggml-org/whisper.cpp/releases/download/v1.8.4/whisper-bin-x64.zip",
+			"size": "15 MB",
+			"requires": {
+				"notes": "Ejecutable precompilado para Windows x64 (zip de su release); el benchmark usa su ejecutable."
+			}
+		},
+		"ctranslate2": {
+			"name": "CTranslate2 (faster-whisper)",
+			"category": "audio",
+			"url": "https://github.com/SYSTRAN/faster-whisper.git",
+			"size": "Python / C++",
+			"pip": [
+				"faster-whisper",
+				"av<17"
+			],
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"system": [
+					"ffmpeg=7.1"
+				],
+				"pip": [
+					"faster-whisper==1.1.1",
+					"ctranslate2==4.5.0",
+					"av==13.1.0",
+					"tokenizers==0.21.0",
+					"huggingface-hub==0.27.1",
+					"onnxruntime==1.20.1",
+					"numpy==1.26.4"
+				]
+			}
+		},
+		"nemo": {
+			"name": "NVIDIA NeMo",
+			"category": "audio",
+			"url": "https://github.com/NVIDIA/NeMo.git",
+			"size": "Python / GPU",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"nemo_toolkit[asr]==2.1.0",
+					"torch==2.5.1"
+				]
+			}
+		},
+		"comfyui": {
+			"name": "ComfyUI (Imagen y vídeo)",
+			"category": "images",
+			"url": "https://github.com/comfyanonymous/ComfyUI.git",
+			"size": "Python / GPU",
+			"pip": [
+				"torch",
+				"diffusers",
+				"transformers",
+				"accelerate",
+				"safetensors",
+				"sentencepiece",
+				"protobuf",
+				"ftfy"
+			],
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"torch==2.5.1",
+					"numpy==1.26.4",
+					"Pillow==10.4.0",
+					"safetensors==0.4.5",
+					"huggingface-hub==0.26.5",
+					"tqdm==4.67.1",
+					"PyYAML==6.0.2",
+					"transformers==4.46.3",
+					"tokenizers==0.20.3",
+					"accelerate==1.2.1",
+					"sentencepiece==0.2.0",
+					"protobuf==5.29.2",
+					"diffusers==0.32.2",
+					"ftfy==6.3.1",
+					"imageio==2.36.1",
+					"torchvision==0.20.1",
+					"torchsde==0.2.6",
+					"kornia==0.7.4",
+					"spandrel==0.4.0",
+					"aiohttp==3.11.11",
+					"scipy==1.14.1",
+					"psutil==6.1.1",
+					"einops==0.8.0",
+					"imageio-ffmpeg==0.6.0"
+				]
+			},
+			"offload": true
+		},
+		"mlx": {
+			"name": "MLX (Apple Silicon)",
+			"category": "images",
+			"url": "https://github.com/ml-explore/mlx.git",
+			"size": "Python / Apple",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"mlx==0.21.1",
+					"mlx-lm==0.20.4"
+				],
+				"notes": "Solo Apple Silicon (macOS arm64)."
+			}
+		},
+		"unsloth": {
+			"name": "Unsloth (Entrenamiento)",
+			"category": "training",
+			"url": "https://github.com/unslothai/unsloth.git",
+			"size": "Python / GPU",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"unsloth==2024.12.12",
+					"torch==2.5.1"
+				],
+				"notes": "Solo Linux x86_64 con GPU NVIDIA (xformers)."
+			}
+		},
+		"axolotl": {
+			"name": "Axolotl (Entrenamiento)",
+			"category": "training",
+			"url": "https://github.com/axolotl-ai-cloud/axolotl.git",
+			"size": "Python / GPU",
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"axolotl==0.6.0",
+					"torch==2.5.1"
+				],
+				"notes": "Solo Linux x86_64 con GPU NVIDIA (bitsandbytes, torchao)."
+			}
+		},
+		"hunyuan3d": {
+			"name": "Hunyuan3D 2 (Imagen a 3D)",
+			"category": "3d_cad",
+			"url": "https://github.com/Tencent/Hunyuan3D-2.git",
+			"size": "Python / PyTorch",
+			"pip": [
+				"torch",
+				"torchvision",
+				"diffusers",
+				"transformers",
+				"einops",
+				"trimesh",
+				"opencv-python-headless",
+				"scikit-image"
+			],
+			"requires": {
+				"runtime": {
+					"python": "3.11"
+				},
+				"pip": [
+					"torch==2.5.1",
+					"numpy==1.26.4",
+					"Pillow==10.4.0",
+					"safetensors==0.4.5",
+					"huggingface-hub==0.26.5",
+					"tqdm==4.67.1",
+					"PyYAML==6.0.2",
+					"transformers==4.46.3",
+					"tokenizers==0.20.3",
+					"accelerate==1.2.1",
+					"sentencepiece==0.2.0",
+					"protobuf==5.29.2",
+					"diffusers==0.32.2",
+					"ftfy==6.3.1",
+					"imageio==2.36.1",
+					"torchvision==0.20.1",
+					"einops==0.8.0",
+					"omegaconf==2.3.0",
+					"trimesh==4.5.3",
+					"scikit-image==0.24.0",
+					"opencv-python-headless==4.10.0.84",
+					"pymeshlab==2023.12.post2; platform_machine != 'aarch64'"
+				],
+				"notes": "pymeshlab no existe para Linux ARM: allí el benchmark usa un sustituto (solo limpia mallas, no se usa)."
+			}
+		}
+	},
+	"models_catalog": {
+		"Llama-3.2-3B-Instruct": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"Llama-3.2-3B-Instruct-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Llama 3.2 3B Instruct (Q4_K_M)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+						"size": "1.9 GB",
+						"disk_gb": 2.0,
+						"vram_gb": 2.6,
+						"ram_gb": 1
+					}
+				},
+				"IQ3_M": {
+					"Llama-3.2-3B-Instruct-IQ3_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (IQ3_M)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-IQ3_M.gguf",
+						"size": "1.6 GB",
+						"disk_gb": 1.6,
+						"vram_gb": 2.4
+					}
+				},
+				"IQ4_XS": {
+					"Llama-3.2-3B-Instruct-IQ4_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (IQ4_XS)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-IQ4_XS.gguf",
+						"size": "1.8 GB",
+						"disk_gb": 1.8,
+						"vram_gb": 2.6
+					}
+				},
+				"Q3_K_L": {
+					"Llama-3.2-3B-Instruct-Q3_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q3_K_L)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q3_K_L.gguf",
+						"size": "1.8 GB",
+						"disk_gb": 1.8,
+						"vram_gb": 2.6
+					}
+				},
+				"Q3_K_XL": {
+					"Llama-3.2-3B-Instruct-Q3_K_XL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q3_K_XL)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q3_K_XL.gguf",
+						"size": "1.9 GB",
+						"disk_gb": 1.9,
+						"vram_gb": 2.7
+					}
+				},
+				"Q4_0": {
+					"Llama-3.2-3B-Instruct-Q4_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q4_0)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_0.gguf",
+						"size": "1.9 GB",
+						"disk_gb": 1.9,
+						"vram_gb": 2.7
+					}
+				},
+				"Q4_0_4_4": {
+					"Llama-3.2-3B-Instruct-Q4_0_4_4.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q4_0_4_4)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_0_4_4.gguf",
+						"size": "1.9 GB",
+						"disk_gb": 1.9,
+						"vram_gb": 2.7
+					}
+				},
+				"Q4_0_4_8": {
+					"Llama-3.2-3B-Instruct-Q4_0_4_8.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q4_0_4_8)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_0_4_8.gguf",
+						"size": "1.9 GB",
+						"disk_gb": 1.9,
+						"vram_gb": 2.7
+					}
+				},
+				"Q4_0_8_8": {
+					"Llama-3.2-3B-Instruct-Q4_0_8_8.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q4_0_8_8)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_0_8_8.gguf",
+						"size": "1.9 GB",
+						"disk_gb": 1.9,
+						"vram_gb": 2.7
+					}
+				},
+				"Q4_K_L": {
+					"Llama-3.2-3B-Instruct-Q4_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q4_K_L)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_L.gguf",
+						"size": "2.1 GB",
+						"disk_gb": 2.1,
+						"vram_gb": 2.9
+					}
+				},
+				"Q4_K_S": {
+					"Llama-3.2-3B-Instruct-Q4_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q4_K_S)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_S.gguf",
+						"size": "1.9 GB",
+						"disk_gb": 1.9,
+						"vram_gb": 2.7
+					}
+				},
+				"Q5_K_L": {
+					"Llama-3.2-3B-Instruct-Q5_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q5_K_L)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q5_K_L.gguf",
+						"size": "2.4 GB",
+						"disk_gb": 2.4,
+						"vram_gb": 3.2
+					}
+				},
+				"Q5_K_M": {
+					"Llama-3.2-3B-Instruct-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q5_K_M)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q5_K_M.gguf",
+						"size": "2.3 GB",
+						"disk_gb": 2.3,
+						"vram_gb": 3.1
+					}
+				},
+				"Q5_K_S": {
+					"Llama-3.2-3B-Instruct-Q5_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q5_K_S)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q5_K_S.gguf",
+						"size": "2.3 GB",
+						"disk_gb": 2.3,
+						"vram_gb": 3.1
+					}
+				},
+				"Q6_K": {
+					"Llama-3.2-3B-Instruct-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q6_K)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q6_K.gguf",
+						"size": "2.6 GB",
+						"disk_gb": 2.6,
+						"vram_gb": 3.4
+					}
+				},
+				"Q6_K_L": {
+					"Llama-3.2-3B-Instruct-Q6_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q6_K_L)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q6_K_L.gguf",
+						"size": "2.7 GB",
+						"disk_gb": 2.7,
+						"vram_gb": 3.5
+					}
+				},
+				"Q8_0": {
+					"Llama-3.2-3B-Instruct-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (Q8_0)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf",
+						"size": "3.4 GB",
+						"disk_gb": 3.4,
+						"vram_gb": 4.2
+					}
+				},
+				"F16": {
+					"Llama-3.2-3B-Instruct-F16.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.2-3B-Instruct (F16)",
+						"url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-f16.gguf",
+						"size": "6.4 GB",
+						"disk_gb": 6.4,
+						"vram_gb": 7.2
+					}
+				}
+			}
+		},
+		"Qwen2.5-7B-Instruct": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"Qwen2.5-7B-Instruct-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Qwen 2.5 7B Instruct (Q4_K_M)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+						"size": "4.7 GB",
+						"disk_gb": 4.7,
+						"vram_gb": 5.5,
+						"ram_gb": 1
+					}
+				},
+				"IQ2_M": {
+					"Qwen2.5-7B-Instruct-IQ2_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (IQ2_M)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-IQ2_M.gguf",
+						"size": "2.8 GB",
+						"disk_gb": 2.8,
+						"vram_gb": 3.6
+					}
+				},
+				"IQ3_M": {
+					"Qwen2.5-7B-Instruct-IQ3_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (IQ3_M)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-IQ3_M.gguf",
+						"size": "3.6 GB",
+						"disk_gb": 3.6,
+						"vram_gb": 4.4
+					}
+				},
+				"IQ3_XS": {
+					"Qwen2.5-7B-Instruct-IQ3_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (IQ3_XS)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-IQ3_XS.gguf",
+						"size": "3.3 GB",
+						"disk_gb": 3.3,
+						"vram_gb": 4.1
+					}
+				},
+				"IQ4_XS": {
+					"Qwen2.5-7B-Instruct-IQ4_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (IQ4_XS)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-IQ4_XS.gguf",
+						"size": "4.2 GB",
+						"disk_gb": 4.2,
+						"vram_gb": 5.0
+					}
+				},
+				"Q2_K": {
+					"Qwen2.5-7B-Instruct-Q2_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q2_K)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q2_K.gguf",
+						"size": "3.0 GB",
+						"disk_gb": 3.0,
+						"vram_gb": 3.8
+					}
+				},
+				"Q2_K_L": {
+					"Qwen2.5-7B-Instruct-Q2_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q2_K_L)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q2_K_L.gguf",
+						"size": "3.5 GB",
+						"disk_gb": 3.5,
+						"vram_gb": 4.3
+					}
+				},
+				"Q3_K_L": {
+					"Qwen2.5-7B-Instruct-Q3_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q3_K_L)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q3_K_L.gguf",
+						"size": "4.1 GB",
+						"disk_gb": 4.1,
+						"vram_gb": 4.9
+					}
+				},
+				"Q3_K_M": {
+					"Qwen2.5-7B-Instruct-Q3_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q3_K_M)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q3_K_M.gguf",
+						"size": "3.8 GB",
+						"disk_gb": 3.8,
+						"vram_gb": 4.6
+					}
+				},
+				"Q3_K_S": {
+					"Qwen2.5-7B-Instruct-Q3_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q3_K_S)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q3_K_S.gguf",
+						"size": "3.5 GB",
+						"disk_gb": 3.5,
+						"vram_gb": 4.3
+					}
+				},
+				"Q3_K_XL": {
+					"Qwen2.5-7B-Instruct-Q3_K_XL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q3_K_XL)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q3_K_XL.gguf",
+						"size": "4.6 GB",
+						"disk_gb": 4.6,
+						"vram_gb": 5.4
+					}
+				},
+				"Q4_0": {
+					"Qwen2.5-7B-Instruct-Q4_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q4_0)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_0.gguf",
+						"size": "4.4 GB",
+						"disk_gb": 4.4,
+						"vram_gb": 5.2
+					}
+				},
+				"Q4_0_4_4": {
+					"Qwen2.5-7B-Instruct-Q4_0_4_4.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q4_0_4_4)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_0_4_4.gguf",
+						"size": "4.4 GB",
+						"disk_gb": 4.4,
+						"vram_gb": 5.2
+					}
+				},
+				"Q4_0_4_8": {
+					"Qwen2.5-7B-Instruct-Q4_0_4_8.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q4_0_4_8)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_0_4_8.gguf",
+						"size": "4.4 GB",
+						"disk_gb": 4.4,
+						"vram_gb": 5.2
+					}
+				},
+				"Q4_0_8_8": {
+					"Qwen2.5-7B-Instruct-Q4_0_8_8.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q4_0_8_8)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_0_8_8.gguf",
+						"size": "4.4 GB",
+						"disk_gb": 4.4,
+						"vram_gb": 5.2
+					}
+				},
+				"Q4_K_L": {
+					"Qwen2.5-7B-Instruct-Q4_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q4_K_L)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_L.gguf",
+						"size": "5.1 GB",
+						"disk_gb": 5.1,
+						"vram_gb": 5.9
+					}
+				},
+				"Q4_K_S": {
+					"Qwen2.5-7B-Instruct-Q4_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q4_K_S)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_S.gguf",
+						"size": "4.5 GB",
+						"disk_gb": 4.5,
+						"vram_gb": 5.3
+					}
+				},
+				"Q5_K_L": {
+					"Qwen2.5-7B-Instruct-Q5_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q5_K_L)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q5_K_L.gguf",
+						"size": "5.8 GB",
+						"disk_gb": 5.8,
+						"vram_gb": 6.6
+					}
+				},
+				"Q5_K_M": {
+					"Qwen2.5-7B-Instruct-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q5_K_M)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q5_K_M.gguf",
+						"size": "5.4 GB",
+						"disk_gb": 5.4,
+						"vram_gb": 6.2
+					}
+				},
+				"Q5_K_S": {
+					"Qwen2.5-7B-Instruct-Q5_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q5_K_S)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q5_K_S.gguf",
+						"size": "5.3 GB",
+						"disk_gb": 5.3,
+						"vram_gb": 6.1
+					}
+				},
+				"Q6_K": {
+					"Qwen2.5-7B-Instruct-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q6_K)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q6_K.gguf",
+						"size": "6.3 GB",
+						"disk_gb": 6.3,
+						"vram_gb": 7.1
+					}
+				},
+				"Q6_K_L": {
+					"Qwen2.5-7B-Instruct-Q6_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q6_K_L)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q6_K_L.gguf",
+						"size": "6.5 GB",
+						"disk_gb": 6.5,
+						"vram_gb": 7.3
+					}
+				},
+				"Q8_0": {
+					"Qwen2.5-7B-Instruct-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (Q8_0)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q8_0.gguf",
+						"size": "8.1 GB",
+						"disk_gb": 8.1,
+						"vram_gb": 8.9
+					}
+				},
+				"F16": {
+					"Qwen2.5-7B-Instruct-F16.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen2.5-7B-Instruct (F16)",
+						"url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-f16.gguf",
+						"size": "15.2 GB",
+						"disk_gb": 15.2,
+						"vram_gb": 16.0
+					}
+				}
+			}
+		},
+		"DeepSeek-R1-Distill-Llama-8B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "DeepSeek R1 Distill Llama 8B",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf",
+						"size": "4.9 GB",
+						"disk_gb": 5.0,
+						"vram_gb": 6.0,
+						"ram_gb": 1
+					}
+				},
+				"IQ2_M": {
+					"DeepSeek-R1-Distill-Llama-8B-IQ2_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (IQ2_M)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-IQ2_M.gguf",
+						"size": "2.9 GB",
+						"disk_gb": 2.9,
+						"vram_gb": 3.7
+					}
+				},
+				"IQ3_M": {
+					"DeepSeek-R1-Distill-Llama-8B-IQ3_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (IQ3_M)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-IQ3_M.gguf",
+						"size": "3.8 GB",
+						"disk_gb": 3.8,
+						"vram_gb": 4.6
+					}
+				},
+				"IQ3_XS": {
+					"DeepSeek-R1-Distill-Llama-8B-IQ3_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (IQ3_XS)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-IQ3_XS.gguf",
+						"size": "3.5 GB",
+						"disk_gb": 3.5,
+						"vram_gb": 4.3
+					}
+				},
+				"IQ4_NL": {
+					"DeepSeek-R1-Distill-Llama-8B-IQ4_NL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (IQ4_NL)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-IQ4_NL.gguf",
+						"size": "4.7 GB",
+						"disk_gb": 4.7,
+						"vram_gb": 5.5
+					}
+				},
+				"IQ4_XS": {
+					"DeepSeek-R1-Distill-Llama-8B-IQ4_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (IQ4_XS)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-IQ4_XS.gguf",
+						"size": "4.4 GB",
+						"disk_gb": 4.4,
+						"vram_gb": 5.2
+					}
+				},
+				"Q2_K": {
+					"DeepSeek-R1-Distill-Llama-8B-Q2_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q2_K)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q2_K.gguf",
+						"size": "3.2 GB",
+						"disk_gb": 3.2,
+						"vram_gb": 4.0
+					}
+				},
+				"Q2_K_L": {
+					"DeepSeek-R1-Distill-Llama-8B-Q2_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q2_K_L)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q2_K_L.gguf",
+						"size": "3.7 GB",
+						"disk_gb": 3.7,
+						"vram_gb": 4.5
+					}
+				},
+				"Q3_K_L": {
+					"DeepSeek-R1-Distill-Llama-8B-Q3_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q3_K_L)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q3_K_L.gguf",
+						"size": "4.3 GB",
+						"disk_gb": 4.3,
+						"vram_gb": 5.1
+					}
+				},
+				"Q3_K_M": {
+					"DeepSeek-R1-Distill-Llama-8B-Q3_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q3_K_M)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q3_K_M.gguf",
+						"size": "4.0 GB",
+						"disk_gb": 4.0,
+						"vram_gb": 4.8
+					}
+				},
+				"Q3_K_S": {
+					"DeepSeek-R1-Distill-Llama-8B-Q3_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q3_K_S)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q3_K_S.gguf",
+						"size": "3.7 GB",
+						"disk_gb": 3.7,
+						"vram_gb": 4.5
+					}
+				},
+				"Q3_K_XL": {
+					"DeepSeek-R1-Distill-Llama-8B-Q3_K_XL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q3_K_XL)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q3_K_XL.gguf",
+						"size": "4.8 GB",
+						"disk_gb": 4.8,
+						"vram_gb": 5.6
+					}
+				},
+				"Q4_0": {
+					"DeepSeek-R1-Distill-Llama-8B-Q4_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q4_0)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q4_0.gguf",
+						"size": "4.7 GB",
+						"disk_gb": 4.7,
+						"vram_gb": 5.5
+					}
+				},
+				"Q4_1": {
+					"DeepSeek-R1-Distill-Llama-8B-Q4_1.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q4_1)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q4_1.gguf",
+						"size": "5.1 GB",
+						"disk_gb": 5.1,
+						"vram_gb": 5.9
+					}
+				},
+				"Q4_K_L": {
+					"DeepSeek-R1-Distill-Llama-8B-Q4_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q4_K_L)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q4_K_L.gguf",
+						"size": "5.3 GB",
+						"disk_gb": 5.3,
+						"vram_gb": 6.1
+					}
+				},
+				"Q4_K_S": {
+					"DeepSeek-R1-Distill-Llama-8B-Q4_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q4_K_S)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q4_K_S.gguf",
+						"size": "4.7 GB",
+						"disk_gb": 4.7,
+						"vram_gb": 5.5
+					}
+				},
+				"Q5_K_L": {
+					"DeepSeek-R1-Distill-Llama-8B-Q5_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q5_K_L)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q5_K_L.gguf",
+						"size": "6.1 GB",
+						"disk_gb": 6.1,
+						"vram_gb": 6.9
+					}
+				},
+				"Q5_K_M": {
+					"DeepSeek-R1-Distill-Llama-8B-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q5_K_M)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q5_K_M.gguf",
+						"size": "5.7 GB",
+						"disk_gb": 5.7,
+						"vram_gb": 6.5
+					}
+				},
+				"Q5_K_S": {
+					"DeepSeek-R1-Distill-Llama-8B-Q5_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q5_K_S)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q5_K_S.gguf",
+						"size": "5.6 GB",
+						"disk_gb": 5.6,
+						"vram_gb": 6.4
+					}
+				},
+				"Q6_K": {
+					"DeepSeek-R1-Distill-Llama-8B-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q6_K)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q6_K.gguf",
+						"size": "6.6 GB",
+						"disk_gb": 6.6,
+						"vram_gb": 7.4
+					}
+				},
+				"Q6_K_L": {
+					"DeepSeek-R1-Distill-Llama-8B-Q6_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q6_K_L)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q6_K_L.gguf",
+						"size": "6.9 GB",
+						"disk_gb": 6.9,
+						"vram_gb": 7.7
+					}
+				},
+				"Q8_0": {
+					"DeepSeek-R1-Distill-Llama-8B-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (Q8_0)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-Q8_0.gguf",
+						"size": "8.5 GB",
+						"disk_gb": 8.5,
+						"vram_gb": 9.3
+					}
+				},
+				"F16": {
+					"DeepSeek-R1-Distill-Llama-8B-F16.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "DeepSeek-R1-Distill-Llama-8B (F16)",
+						"url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF/resolve/main/DeepSeek-R1-Distill-Llama-8B-f16.gguf",
+						"size": "16.1 GB",
+						"disk_gb": 16.1,
+						"vram_gb": 16.9
+					}
+				}
+			}
+		},
+		"Shap-E-GGUF": {
+			"category": "3d_cad",
+			"quantizations": {
+				"default": {
+					"Shap-E-GGUF": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"gen3d"
+						],
+						"name": "Shap-E 3D Diffusion",
+						"url": "https://huggingface.co/openai/shap-e",
+						"size": "1.2 GB",
+						"disk_gb": 3.9,
+						"vram_gb": 6,
+						"ram_gb": 8,
+						"input": "texto"
+					}
+				}
+			}
+		},
+		"TripoSR": {
+			"category": "3d_cad",
+			"quantizations": {
+				"FP16": {
+					"TripoSR-FP16": {
+						"engine": "triposr",
+						"benchmarks": [
+							"gen3d"
+						],
+						"name": "TripoSR Fast 3D",
+						"url": "https://huggingface.co/stabilityai/TripoSR/resolve/main/model.ckpt",
+						"size": "1.6 GB",
+						"disk_gb": 1.7,
+						"vram_gb": 6,
+						"ram_gb": 8,
+						"extra": [
+							"https://huggingface.co/stabilityai/TripoSR/resolve/main/config.yaml"
+						],
+						"input": "imagen"
+					}
+				}
+			}
+		},
+		"Flux.1-schnell": {
+			"category": "images",
+			"quantizations": {
+				"default": {
+					"FLUX.1-schnell-GGUF": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"name": "FLUX.1 Schnell GGUF",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_K_S.gguf",
+						"size": "7.2 GB",
+						"disk_gb": 12,
+						"vram_gb": 12,
+						"ram_gb": 16
+					}
+				},
+				"F16": {
+					"Flux.1-schnell-F16.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (F16)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-F16.gguf",
+						"size": "23.8 GB",
+						"disk_gb": 23.8,
+						"vram_gb": 24.6
+					}
+				},
+				"Q2_K": {
+					"Flux.1-schnell-Q2_K.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q2_K)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q2_K.gguf",
+						"size": "4.0 GB",
+						"disk_gb": 4.0,
+						"vram_gb": 4.8
+					}
+				},
+				"Q3_K_S": {
+					"Flux.1-schnell-Q3_K_S.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q3_K_S)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q3_K_S.gguf",
+						"size": "5.2 GB",
+						"disk_gb": 5.2,
+						"vram_gb": 6.0
+					}
+				},
+				"Q4_0": {
+					"Flux.1-schnell-Q4_0.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q4_0)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_0.gguf",
+						"size": "6.8 GB",
+						"disk_gb": 6.8,
+						"vram_gb": 7.6
+					}
+				},
+				"Q4_1": {
+					"Flux.1-schnell-Q4_1.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q4_1)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_1.gguf",
+						"size": "7.5 GB",
+						"disk_gb": 7.5,
+						"vram_gb": 8.3
+					}
+				},
+				"Q4_K_S": {
+					"Flux.1-schnell-Q4_K_S.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q4_K_S)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_K_S.gguf",
+						"size": "6.8 GB",
+						"disk_gb": 6.8,
+						"vram_gb": 7.6
+					}
+				},
+				"Q5_0": {
+					"Flux.1-schnell-Q5_0.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q5_0)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q5_0.gguf",
+						"size": "8.2 GB",
+						"disk_gb": 8.2,
+						"vram_gb": 9.0
+					}
+				},
+				"Q5_1": {
+					"Flux.1-schnell-Q5_1.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q5_1)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q5_1.gguf",
+						"size": "9.0 GB",
+						"disk_gb": 9.0,
+						"vram_gb": 9.8
+					}
+				},
+				"Q5_K_S": {
+					"Flux.1-schnell-Q5_K_S.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q5_K_S)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q5_K_S.gguf",
+						"size": "8.3 GB",
+						"disk_gb": 8.3,
+						"vram_gb": 9.1
+					}
+				},
+				"Q6_K": {
+					"Flux.1-schnell-Q6_K.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q6_K)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q6_K.gguf",
+						"size": "9.8 GB",
+						"disk_gb": 9.8,
+						"vram_gb": 10.6
+					}
+				},
+				"Q8_0": {
+					"Flux.1-schnell-Q8_0.gguf": {
+						"engine": "comfyui",
+						"benchmarks": [],
+						"ram_gb": 16,
+						"name": "Flux.1-schnell (Q8_0)",
+						"url": "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q8_0.gguf",
+						"size": "12.7 GB",
+						"disk_gb": 12.7,
+						"vram_gb": 13.5
+					}
+				}
+			}
+		},
+		"SDXL-Turbo": {
+			"category": "images",
+			"quantizations": {
+				"Q8_0": {
+					"SDXL-Turbo-Q8_0.gguf": {
+						"engine": "sd.cpp",
+						"benchmarks": [
+							"imgspeed"
+						],
+						"name": "SDXL Turbo Fast",
+						"url": "https://huggingface.co/stabilityai/sdxl-turbo/resolve/main/sd_xl_turbo_1.0_fp16.safetensors",
+						"size": "6.9 GB",
+						"disk_gb": 6.9,
+						"vram_gb": 7.8,
+						"ram_gb": 12
+					}
+				}
+			}
+		},
+		"openai/shap-e": {
+			"category": "3d_cad",
+			"quantizations": {
+				"default": {
+					"openai/shap-e": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"gen3d"
+						],
+						"name": "Shap-E 3D Diffusion (OpenAI)",
+						"url": "https://huggingface.co/openai/shap-e",
+						"size": "3.9 GB",
+						"disk_gb": 3.9,
+						"vram_gb": 6,
+						"ram_gb": 8,
+						"input": "texto"
+					}
+				}
+			}
+		},
+		"tencent/Hunyuan3D-2mini": {
+			"category": "3d_cad",
+			"quantizations": {
+				"default": {
+					"tencent/Hunyuan3D-2mini": {
+						"engine": "hunyuan3d",
+						"benchmarks": [
+							"gen3d"
+						],
+						"name": "Hunyuan3D 2.0 Mini",
+						"url": "https://huggingface.co/tencent/Hunyuan3D-2mini",
+						"size": "7.88 GB",
+						"disk_gb": 5,
+						"vram_gb": 8,
+						"ram_gb": 16,
+						"input": "imagen"
+					}
+				}
+			}
+		},
+		"SD 1.5": {
+			"category": "images",
+			"quantizations": {
+				"default": {
+					"stable-diffusion-v1-5/stable-diffusion-v1-5": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"imgspeed"
+						],
+						"name": "Stable Diffusion 1.5",
+						"url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+						"size": "4.3 GB",
+						"disk_gb": 4.3,
+						"vram_gb": 3.4,
+						"ram_gb": 8
+					}
+				}
+			}
+		},
+		"SDXL": {
+			"category": "images",
+			"quantizations": {
+				"default": {
+					"stabilityai/stable-diffusion-xl-base-1.0": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"imgspeed"
+						],
+						"name": "Stable Diffusion XL 1.0 Base",
+						"url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+						"size": "6.9 GB",
+						"disk_gb": 6.9,
+						"vram_gb": 7.8,
+						"ram_gb": 12
+					}
+				}
+			}
+		},
+		"stabilityai/sd-turbo": {
+			"category": "images",
+			"quantizations": {
+				"default": {
+					"stabilityai/sd-turbo": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"imgspeed"
+						],
+						"name": "SD-Turbo Fast (1-Step)",
+						"url": "https://huggingface.co/stabilityai/sd-turbo",
+						"size": "2.4 GB",
+						"disk_gb": 2.4,
+						"vram_gb": 3.5,
+						"ram_gb": 8
+					}
+				}
+			}
+		},
+		"stabilityai/sdxl-turbo": {
+			"category": "images",
+			"quantizations": {
+				"default": {
+					"stabilityai/sdxl-turbo": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"imgspeed"
+						],
+						"name": "SDXL Turbo Fast",
+						"url": "https://huggingface.co/stabilityai/sdxl-turbo",
+						"size": "6.9 GB",
+						"disk_gb": 6.9,
+						"vram_gb": 7.8,
+						"ram_gb": 12
+					}
+				}
+			}
+		},
+		"facebook/mms-tts-spa": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"facebook/mms-tts-spa": {
+						"engine": "transformers",
+						"benchmarks": [],
+						"name": "Meta MMS TTS Español (VITS)",
+						"url": "https://huggingface.co/facebook/mms-tts-spa",
+						"size": "145 MB",
+						"disk_gb": 0.15,
+						"vram_gb": 0,
+						"ram_gb": 1
+					}
+				}
+			}
+		},
+		"facebook/mms-tts-eng": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"facebook/mms-tts-eng": {
+						"engine": "transformers",
+						"benchmarks": [],
+						"name": "Meta MMS TTS English (VITS)",
+						"url": "https://huggingface.co/facebook/mms-tts-eng",
+						"size": "145 MB",
+						"disk_gb": 0.15,
+						"vram_gb": 0,
+						"ram_gb": 1
+					}
+				}
+			}
+		},
+		"suno/bark-small": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"suno/bark-small": {
+						"engine": "transformers",
+						"benchmarks": [],
+						"name": "Bark Small Generative Audio",
+						"url": "https://huggingface.co/suno/bark-small",
+						"size": "1.5 GB",
+						"disk_gb": 1.7,
+						"vram_gb": 2,
+						"ram_gb": 4
+					}
+				}
+			}
+		},
+		"CogVideoX-2B": {
+			"category": "video",
+			"quantizations": {
+				"default": {
+					"THUDM/CogVideoX-2b": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"vidspeed"
+						],
+						"name": "CogVideoX 2B Text-to-Video",
+						"url": "https://huggingface.co/THUDM/CogVideoX-2b",
+						"size": "4.5 GB",
+						"disk_gb": 9,
+						"vram_gb": 13,
+						"ram_gb": 8
+					}
+				}
+			}
+		},
+		"damo-vilab/text-to-video-ms-1.7b": {
+			"category": "video",
+			"quantizations": {
+				"default": {
+					"damo-vilab/text-to-video-ms-1.7b": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"vidspeed"
+						],
+						"name": "ModelScope Text-to-Video 1.7B",
+						"url": "https://huggingface.co/damo-vilab/text-to-video-ms-1.7b",
+						"size": "3.5 GB",
+						"disk_gb": 8,
+						"vram_gb": 8,
+						"ram_gb": 12
+					}
+				}
+			}
+		},
+		"cerspense/zeroscope_v2_576w": {
+			"category": "video",
+			"quantizations": {
+				"default": {
+					"cerspense/zeroscope_v2_576w": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"vidspeed"
+						],
+						"name": "Zeroscope v2 576w Text-to-Video",
+						"url": "https://huggingface.co/cerspense/zeroscope_v2_576w",
+						"size": "1.7 GB",
+						"disk_gb": 7,
+						"vram_gb": 8,
+						"ram_gb": 12
+					}
+				}
+			}
+		},
+		"ByteDance/AnimateDiff-Lightning": {
+			"category": "video",
+			"quantizations": {
+				"default": {
+					"ByteDance/AnimateDiff-Lightning": {
+						"engine": "diffusers",
+						"benchmarks": [],
+						"name": "AnimateDiff Lightning Motion Adapter",
+						"url": "https://huggingface.co/ByteDance/AnimateDiff-Lightning",
+						"size": "1.1 GB",
+						"disk_gb": 2,
+						"vram_gb": 6,
+						"ram_gb": 8
+					}
+				}
+			}
+		},
+		"Phi-4-mini": {
+			"category": "text_code",
+			"quantizations": {
+				"AWQ": {
+					"pytorch/Phi-4-mini-instruct-AWQ-INT4": {
+						"engine": "vllm",
+						"benchmarks": [],
+						"name": "Phi-4-mini Instruct (AWQ INT4, torchao)",
+						"url": "https://huggingface.co/pytorch/Phi-4-mini-instruct-AWQ-INT4",
+						"size": "3.3 GB",
+						"disk_gb": 3.3,
+						"vram_gb": 3,
+						"ram_gb": 1
+					}
+				},
+				"Q4_K_M": {
+					"phi4-mini:3.8b": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Phi-4-mini 3.8B (Ollama)",
+						"url": "https://ollama.com/library/phi4-mini",
+						"size": "2.5 GB",
+						"disk_gb": 2.5,
+						"vram_gb": 3.0,
+						"ram_gb": 1
+					}
+				},
+				"Q8_0": {
+					"phi4-mini:3.8b-q8_0": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/phi4-mini",
+						"name": "Phi-4-mini Q8_0 (Ollama)",
+						"size": "4.1 GB",
+						"disk_gb": 4.1,
+						"vram_gb": 4.9
+					}
+				},
+				"FP16": {
+					"phi4-mini:3.8b-fp16": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/phi4-mini",
+						"name": "Phi-4-mini FP16 (Ollama)",
+						"size": "7.7 GB",
+						"disk_gb": 7.7,
+						"vram_gb": 8.5
+					}
+				}
+			}
+		},
+		"Qwen3-8B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"Qwen3-8B-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Qwen3 8B (Q4_K_M)",
+						"url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf",
+						"size": "5.0 GB",
+						"disk_gb": 5,
+						"vram_gb": 5.4,
+						"ram_gb": 1
+					}
+				},
+				"Q5_0": {
+					"Qwen3-8B-Q5_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen3-8B (Q5_0)",
+						"url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q5_0.gguf",
+						"size": "5.7 GB",
+						"disk_gb": 5.7,
+						"vram_gb": 6.5
+					}
+				},
+				"Q5_K_M": {
+					"Qwen3-8B-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen3-8B (Q5_K_M)",
+						"url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q5_K_M.gguf",
+						"size": "5.9 GB",
+						"disk_gb": 5.9,
+						"vram_gb": 6.7
+					}
+				},
+				"Q6_K": {
+					"Qwen3-8B-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen3-8B (Q6_K)",
+						"url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q6_K.gguf",
+						"size": "6.7 GB",
+						"disk_gb": 6.7,
+						"vram_gb": 7.5
+					}
+				},
+				"Q8_0": {
+					"Qwen3-8B-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Qwen3-8B (Q8_0)",
+						"url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q8_0.gguf",
+						"size": "8.7 GB",
+						"disk_gb": 8.7,
+						"vram_gb": 9.5
+					}
+				}
+			}
+		},
+		"Llama-3.1-8B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q8_0": {
+					"Llama-3.1-8B-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Llama 3.1 8B Instruct (Q8_0)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q8_0.gguf",
+						"size": "8.5 GB",
+						"disk_gb": 8.5,
+						"vram_gb": 9.2,
+						"ram_gb": 1
+					}
+				},
+				"IQ2_M": {
+					"Llama-3.1-8B-IQ2_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (IQ2_M)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-IQ2_M.gguf",
+						"size": "2.9 GB",
+						"disk_gb": 2.9,
+						"vram_gb": 3.7
+					}
+				},
+				"IQ3_M": {
+					"Llama-3.1-8B-IQ3_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (IQ3_M)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-IQ3_M.gguf",
+						"size": "3.8 GB",
+						"disk_gb": 3.8,
+						"vram_gb": 4.6
+					}
+				},
+				"IQ3_XS": {
+					"Llama-3.1-8B-IQ3_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (IQ3_XS)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-IQ3_XS.gguf",
+						"size": "3.5 GB",
+						"disk_gb": 3.5,
+						"vram_gb": 4.3
+					}
+				},
+				"IQ4_NL": {
+					"Llama-3.1-8B-IQ4_NL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (IQ4_NL)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-IQ4_NL.gguf",
+						"size": "4.7 GB",
+						"disk_gb": 4.7,
+						"vram_gb": 5.5
+					}
+				},
+				"IQ4_XS": {
+					"Llama-3.1-8B-IQ4_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (IQ4_XS)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-IQ4_XS.gguf",
+						"size": "4.4 GB",
+						"disk_gb": 4.4,
+						"vram_gb": 5.2
+					}
+				},
+				"Q2_K": {
+					"Llama-3.1-8B-Q2_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q2_K)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q2_K.gguf",
+						"size": "3.2 GB",
+						"disk_gb": 3.2,
+						"vram_gb": 4.0
+					}
+				},
+				"Q2_K_L": {
+					"Llama-3.1-8B-Q2_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q2_K_L)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q2_K_L.gguf",
+						"size": "3.7 GB",
+						"disk_gb": 3.7,
+						"vram_gb": 4.5
+					}
+				},
+				"Q3_K_L": {
+					"Llama-3.1-8B-Q3_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q3_K_L)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q3_K_L.gguf",
+						"size": "4.3 GB",
+						"disk_gb": 4.3,
+						"vram_gb": 5.1
+					}
+				},
+				"Q3_K_M": {
+					"Llama-3.1-8B-Q3_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q3_K_M)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q3_K_M.gguf",
+						"size": "4.0 GB",
+						"disk_gb": 4.0,
+						"vram_gb": 4.8
+					}
+				},
+				"Q3_K_S": {
+					"Llama-3.1-8B-Q3_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q3_K_S)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q3_K_S.gguf",
+						"size": "3.7 GB",
+						"disk_gb": 3.7,
+						"vram_gb": 4.5
+					}
+				},
+				"Q3_K_XL": {
+					"Llama-3.1-8B-Q3_K_XL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q3_K_XL)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q3_K_XL.gguf",
+						"size": "4.8 GB",
+						"disk_gb": 4.8,
+						"vram_gb": 5.6
+					}
+				},
+				"Q4_0_4_4": {
+					"Llama-3.1-8B-Q4_0_4_4.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q4_0_4_4)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_0_4_4.gguf",
+						"size": "4.7 GB",
+						"disk_gb": 4.7,
+						"vram_gb": 5.5
+					}
+				},
+				"Q4_0_4_8": {
+					"Llama-3.1-8B-Q4_0_4_8.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q4_0_4_8)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_0_4_8.gguf",
+						"size": "4.7 GB",
+						"disk_gb": 4.7,
+						"vram_gb": 5.5
+					}
+				},
+				"Q4_0_8_8": {
+					"Llama-3.1-8B-Q4_0_8_8.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q4_0_8_8)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_0_8_8.gguf",
+						"size": "4.7 GB",
+						"disk_gb": 4.7,
+						"vram_gb": 5.5
+					}
+				},
+				"Q4_K_L": {
+					"Llama-3.1-8B-Q4_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q4_K_L)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_L.gguf",
+						"size": "5.3 GB",
+						"disk_gb": 5.3,
+						"vram_gb": 6.1
+					}
+				},
+				"Q4_K_M": {
+					"Llama-3.1-8B-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q4_K_M)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+						"size": "4.9 GB",
+						"disk_gb": 4.9,
+						"vram_gb": 5.7
+					}
+				},
+				"Q4_K_S": {
+					"Llama-3.1-8B-Q4_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q4_K_S)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_S.gguf",
+						"size": "4.7 GB",
+						"disk_gb": 4.7,
+						"vram_gb": 5.5
+					}
+				},
+				"Q5_K_L": {
+					"Llama-3.1-8B-Q5_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q5_K_L)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q5_K_L.gguf",
+						"size": "6.1 GB",
+						"disk_gb": 6.1,
+						"vram_gb": 6.9
+					}
+				},
+				"Q5_K_M": {
+					"Llama-3.1-8B-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q5_K_M)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf",
+						"size": "5.7 GB",
+						"disk_gb": 5.7,
+						"vram_gb": 6.5
+					}
+				},
+				"Q5_K_S": {
+					"Llama-3.1-8B-Q5_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q5_K_S)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q5_K_S.gguf",
+						"size": "5.6 GB",
+						"disk_gb": 5.6,
+						"vram_gb": 6.4
+					}
+				},
+				"Q6_K": {
+					"Llama-3.1-8B-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q6_K)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q6_K.gguf",
+						"size": "6.6 GB",
+						"disk_gb": 6.6,
+						"vram_gb": 7.4
+					}
+				},
+				"Q6_K_L": {
+					"Llama-3.1-8B-Q6_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Llama-3.1-8B (Q6_K_L)",
+						"url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q6_K_L.gguf",
+						"size": "6.9 GB",
+						"disk_gb": 6.9,
+						"vram_gb": 7.7
+					}
+				}
+			}
+		},
+		"Gemma-3-4B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"Gemma-3-4B-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Gemma 3 4B (Q4_K_M)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf",
+						"size": "2.5 GB",
+						"disk_gb": 2.5,
+						"vram_gb": 3.2,
+						"ram_gb": 1
+					},
+					"gemma3:4b": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Gemma 3 4B (Ollama)",
+						"url": "https://ollama.com/library/gemma3",
+						"size": "3.3 GB",
+						"disk_gb": 3.3,
+						"vram_gb": 3.8,
+						"ram_gb": 1
+					}
+				},
+				"BF16": {
+					"Gemma-3-4B-BF16.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (BF16)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-BF16.gguf",
+						"size": "7.8 GB",
+						"disk_gb": 7.8,
+						"vram_gb": 8.6
+					}
+				},
+				"IQ4_NL": {
+					"Gemma-3-4B-IQ4_NL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (IQ4_NL)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-IQ4_NL.gguf",
+						"size": "2.4 GB",
+						"disk_gb": 2.4,
+						"vram_gb": 3.2
+					}
+				},
+				"IQ4_XS": {
+					"Gemma-3-4B-IQ4_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (IQ4_XS)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-IQ4_XS.gguf",
+						"size": "2.3 GB",
+						"disk_gb": 2.3,
+						"vram_gb": 3.1
+					}
+				},
+				"Q2_K": {
+					"Gemma-3-4B-Q2_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q2_K)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q2_K.gguf",
+						"size": "1.7 GB",
+						"disk_gb": 1.7,
+						"vram_gb": 2.5
+					}
+				},
+				"Q2_K_L": {
+					"Gemma-3-4B-Q2_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q2_K_L)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q2_K_L.gguf",
+						"size": "1.7 GB",
+						"disk_gb": 1.7,
+						"vram_gb": 2.5
+					}
+				},
+				"Q3_K_M": {
+					"Gemma-3-4B-Q3_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q3_K_M)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q3_K_M.gguf",
+						"size": "2.1 GB",
+						"disk_gb": 2.1,
+						"vram_gb": 2.9
+					}
+				},
+				"Q3_K_S": {
+					"Gemma-3-4B-Q3_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q3_K_S)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q3_K_S.gguf",
+						"size": "1.9 GB",
+						"disk_gb": 1.9,
+						"vram_gb": 2.7
+					}
+				},
+				"Q4_0": {
+					"Gemma-3-4B-Q4_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q4_0)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_0.gguf",
+						"size": "2.4 GB",
+						"disk_gb": 2.4,
+						"vram_gb": 3.2
+					}
+				},
+				"Q4_1": {
+					"Gemma-3-4B-Q4_1.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q4_1)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_1.gguf",
+						"size": "2.6 GB",
+						"disk_gb": 2.6,
+						"vram_gb": 3.4
+					}
+				},
+				"Q4_K_S": {
+					"Gemma-3-4B-Q4_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q4_K_S)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_S.gguf",
+						"size": "2.4 GB",
+						"disk_gb": 2.4,
+						"vram_gb": 3.2
+					}
+				},
+				"Q5_K_M": {
+					"Gemma-3-4B-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q5_K_M)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q5_K_M.gguf",
+						"size": "2.8 GB",
+						"disk_gb": 2.8,
+						"vram_gb": 3.6
+					}
+				},
+				"Q5_K_S": {
+					"Gemma-3-4B-Q5_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q5_K_S)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q5_K_S.gguf",
+						"size": "2.8 GB",
+						"disk_gb": 2.8,
+						"vram_gb": 3.6
+					}
+				},
+				"Q6_K": {
+					"Gemma-3-4B-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q6_K)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q6_K.gguf",
+						"size": "3.2 GB",
+						"disk_gb": 3.2,
+						"vram_gb": 4.0
+					}
+				},
+				"Q8_0": {
+					"Gemma-3-4B-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"name": "Gemma-3-4B (Q8_0)",
+						"url": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q8_0.gguf",
+						"size": "4.1 GB",
+						"disk_gb": 4.1,
+						"vram_gb": 4.9
+					},
+					"gemma3:4b-it-q8_0": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/gemma3",
+						"name": "Gemma-3-4B Q8_0 (Ollama)",
+						"size": "5.0 GB",
+						"disk_gb": 5.0,
+						"vram_gb": 5.8
+					}
+				},
+				"FP16": {
+					"gemma3:4b-it-fp16": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/gemma3",
+						"name": "Gemma-3-4B FP16 (Ollama)",
+						"size": "8.6 GB",
+						"disk_gb": 8.6,
+						"vram_gb": 9.4
+					}
+				}
+			}
+		},
+		"Gemma-3-12B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"Gemma-3-12B-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Gemma 3 12B (Q4_K_M)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf",
+						"size": "7.3 GB",
+						"disk_gb": 7.3,
+						"vram_gb": 9,
+						"ram_gb": 2
+					}
+				},
+				"BF16": {
+					"Gemma-3-12B-BF16.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (BF16)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-BF16.gguf",
+						"size": "23.5 GB",
+						"disk_gb": 23.5,
+						"vram_gb": 24.3
+					}
+				},
+				"IQ4_NL": {
+					"Gemma-3-12B-IQ4_NL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (IQ4_NL)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-IQ4_NL.gguf",
+						"size": "6.9 GB",
+						"disk_gb": 6.9,
+						"vram_gb": 7.7
+					}
+				},
+				"IQ4_XS": {
+					"Gemma-3-12B-IQ4_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (IQ4_XS)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-IQ4_XS.gguf",
+						"size": "6.6 GB",
+						"disk_gb": 6.6,
+						"vram_gb": 7.4
+					}
+				},
+				"Q2_K": {
+					"Gemma-3-12B-Q2_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q2_K)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q2_K.gguf",
+						"size": "4.8 GB",
+						"disk_gb": 4.8,
+						"vram_gb": 5.6
+					}
+				},
+				"Q2_K_L": {
+					"Gemma-3-12B-Q2_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q2_K_L)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q2_K_L.gguf",
+						"size": "4.8 GB",
+						"disk_gb": 4.8,
+						"vram_gb": 5.6
+					}
+				},
+				"Q3_K_M": {
+					"Gemma-3-12B-Q3_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q3_K_M)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q3_K_M.gguf",
+						"size": "6.0 GB",
+						"disk_gb": 6.0,
+						"vram_gb": 6.8
+					}
+				},
+				"Q3_K_S": {
+					"Gemma-3-12B-Q3_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q3_K_S)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q3_K_S.gguf",
+						"size": "5.5 GB",
+						"disk_gb": 5.5,
+						"vram_gb": 6.3
+					}
+				},
+				"Q4_0": {
+					"Gemma-3-12B-Q4_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q4_0)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_0.gguf",
+						"size": "6.9 GB",
+						"disk_gb": 6.9,
+						"vram_gb": 7.7
+					}
+				},
+				"Q4_1": {
+					"Gemma-3-12B-Q4_1.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q4_1)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_1.gguf",
+						"size": "7.6 GB",
+						"disk_gb": 7.6,
+						"vram_gb": 8.4
+					}
+				},
+				"Q4_K_S": {
+					"Gemma-3-12B-Q4_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q4_K_S)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_S.gguf",
+						"size": "6.9 GB",
+						"disk_gb": 6.9,
+						"vram_gb": 7.7
+					}
+				},
+				"Q5_K_M": {
+					"Gemma-3-12B-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q5_K_M)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q5_K_M.gguf",
+						"size": "8.4 GB",
+						"disk_gb": 8.4,
+						"vram_gb": 9.2
+					}
+				},
+				"Q5_K_S": {
+					"Gemma-3-12B-Q5_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q5_K_S)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q5_K_S.gguf",
+						"size": "8.2 GB",
+						"disk_gb": 8.2,
+						"vram_gb": 9.0
+					}
+				},
+				"Q6_K": {
+					"Gemma-3-12B-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q6_K)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q6_K.gguf",
+						"size": "9.7 GB",
+						"disk_gb": 9.7,
+						"vram_gb": 10.5
+					}
+				},
+				"Q8_0": {
+					"Gemma-3-12B-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Gemma-3-12B (Q8_0)",
+						"url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q8_0.gguf",
+						"size": "12.5 GB",
+						"disk_gb": 12.5,
+						"vram_gb": 13.3
+					}
+				}
+			}
+		},
+		"Qwen3-14B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"Qwen3-14B-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Qwen3 14B (Q4_K_M)",
+						"url": "https://huggingface.co/Qwen/Qwen3-14B-GGUF/resolve/main/Qwen3-14B-Q4_K_M.gguf",
+						"size": "9.0 GB",
+						"disk_gb": 9,
+						"vram_gb": 10,
+						"ram_gb": 2
+					}
+				},
+				"Q5_0": {
+					"Qwen3-14B-Q5_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Qwen3-14B (Q5_0)",
+						"url": "https://huggingface.co/Qwen/Qwen3-14B-GGUF/resolve/main/Qwen3-14B-Q5_0.gguf",
+						"size": "10.3 GB",
+						"disk_gb": 10.3,
+						"vram_gb": 11.1
+					}
+				},
+				"Q5_K_M": {
+					"Qwen3-14B-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Qwen3-14B (Q5_K_M)",
+						"url": "https://huggingface.co/Qwen/Qwen3-14B-GGUF/resolve/main/Qwen3-14B-Q5_K_M.gguf",
+						"size": "10.5 GB",
+						"disk_gb": 10.5,
+						"vram_gb": 11.3
+					}
+				},
+				"Q6_K": {
+					"Qwen3-14B-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Qwen3-14B (Q6_K)",
+						"url": "https://huggingface.co/Qwen/Qwen3-14B-GGUF/resolve/main/Qwen3-14B-Q6_K.gguf",
+						"size": "12.1 GB",
+						"disk_gb": 12.1,
+						"vram_gb": 12.9
+					}
+				},
+				"Q8_0": {
+					"Qwen3-14B-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Qwen3-14B (Q8_0)",
+						"url": "https://huggingface.co/Qwen/Qwen3-14B-GGUF/resolve/main/Qwen3-14B-Q8_0.gguf",
+						"size": "15.7 GB",
+						"disk_gb": 15.7,
+						"vram_gb": 16.5
+					}
+				}
+			}
+		},
+		"Llama-3.3-70B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"Llama-3.3-70B-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Llama 3.3 70B Instruct (Q4_K_M)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q4_K_M.gguf",
+						"size": "42 GB",
+						"disk_gb": 42,
+						"vram_gb": 44,
+						"ram_gb": 8
+					}
+				},
+				"IQ1_M": {
+					"Llama-3.3-70B-IQ1_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ1_M)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ1_M.gguf",
+						"size": "16.8 GB",
+						"disk_gb": 16.8,
+						"vram_gb": 17.6
+					}
+				},
+				"IQ2_M": {
+					"Llama-3.3-70B-IQ2_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ2_M)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ2_M.gguf",
+						"size": "24.1 GB",
+						"disk_gb": 24.1,
+						"vram_gb": 24.9
+					}
+				},
+				"IQ2_S": {
+					"Llama-3.3-70B-IQ2_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ2_S)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ2_S.gguf",
+						"size": "22.2 GB",
+						"disk_gb": 22.2,
+						"vram_gb": 23.0
+					}
+				},
+				"IQ2_XS": {
+					"Llama-3.3-70B-IQ2_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ2_XS)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ2_XS.gguf",
+						"size": "21.1 GB",
+						"disk_gb": 21.1,
+						"vram_gb": 21.9
+					}
+				},
+				"IQ2_XXS": {
+					"Llama-3.3-70B-IQ2_XXS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ2_XXS)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ2_XXS.gguf",
+						"size": "19.1 GB",
+						"disk_gb": 19.1,
+						"vram_gb": 19.9
+					}
+				},
+				"IQ3_M": {
+					"Llama-3.3-70B-IQ3_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ3_M)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ3_M.gguf",
+						"size": "31.9 GB",
+						"disk_gb": 31.9,
+						"vram_gb": 32.7
+					}
+				},
+				"IQ3_XS": {
+					"Llama-3.3-70B-IQ3_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ3_XS)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ3_XS.gguf",
+						"size": "29.3 GB",
+						"disk_gb": 29.3,
+						"vram_gb": 30.1
+					}
+				},
+				"IQ3_XXS": {
+					"Llama-3.3-70B-IQ3_XXS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ3_XXS)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ3_XXS.gguf",
+						"size": "27.5 GB",
+						"disk_gb": 27.5,
+						"vram_gb": 28.3
+					}
+				},
+				"IQ4_NL": {
+					"Llama-3.3-70B-IQ4_NL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ4_NL)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ4_NL.gguf",
+						"size": "40.1 GB",
+						"disk_gb": 40.1,
+						"vram_gb": 40.9
+					}
+				},
+				"IQ4_XS": {
+					"Llama-3.3-70B-IQ4_XS.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (IQ4_XS)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ4_XS.gguf",
+						"size": "37.9 GB",
+						"disk_gb": 37.9,
+						"vram_gb": 38.7
+					}
+				},
+				"Q2_K": {
+					"Llama-3.3-70B-Q2_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q2_K)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q2_K.gguf",
+						"size": "26.4 GB",
+						"disk_gb": 26.4,
+						"vram_gb": 27.2
+					}
+				},
+				"Q2_K_L": {
+					"Llama-3.3-70B-Q2_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q2_K_L)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q2_K_L.gguf",
+						"size": "27.4 GB",
+						"disk_gb": 27.4,
+						"vram_gb": 28.2
+					}
+				},
+				"Q3_K_L": {
+					"Llama-3.3-70B-Q3_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q3_K_L)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q3_K_L.gguf",
+						"size": "37.1 GB",
+						"disk_gb": 37.1,
+						"vram_gb": 37.9
+					}
+				},
+				"Q3_K_M": {
+					"Llama-3.3-70B-Q3_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q3_K_M)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q3_K_M.gguf",
+						"size": "34.3 GB",
+						"disk_gb": 34.3,
+						"vram_gb": 35.1
+					}
+				},
+				"Q3_K_S": {
+					"Llama-3.3-70B-Q3_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q3_K_S)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q3_K_S.gguf",
+						"size": "30.9 GB",
+						"disk_gb": 30.9,
+						"vram_gb": 31.7
+					}
+				},
+				"Q3_K_XL": {
+					"Llama-3.3-70B-Q3_K_XL.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q3_K_XL)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q3_K_XL.gguf",
+						"size": "38.1 GB",
+						"disk_gb": 38.1,
+						"vram_gb": 38.9
+					}
+				},
+				"Q4_0": {
+					"Llama-3.3-70B-Q4_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q4_0)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q4_0.gguf",
+						"size": "40.1 GB",
+						"disk_gb": 40.1,
+						"vram_gb": 40.9
+					}
+				},
+				"Q4_0_4_4": {
+					"Llama-3.3-70B-Q4_0_4_4.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q4_0_4_4)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q4_0_4_4.gguf",
+						"size": "40.0 GB",
+						"disk_gb": 40.0,
+						"vram_gb": 40.8
+					}
+				},
+				"Q4_0_4_8": {
+					"Llama-3.3-70B-Q4_0_4_8.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q4_0_4_8)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q4_0_4_8.gguf",
+						"size": "40.0 GB",
+						"disk_gb": 40.0,
+						"vram_gb": 40.8
+					}
+				},
+				"Q4_0_8_8": {
+					"Llama-3.3-70B-Q4_0_8_8.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q4_0_8_8)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q4_0_8_8.gguf",
+						"size": "40.0 GB",
+						"disk_gb": 40.0,
+						"vram_gb": 40.8
+					}
+				},
+				"Q4_K_L": {
+					"Llama-3.3-70B-Q4_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q4_K_L)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q4_K_L.gguf",
+						"size": "43.3 GB",
+						"disk_gb": 43.3,
+						"vram_gb": 44.1
+					}
+				},
+				"Q4_K_S": {
+					"Llama-3.3-70B-Q4_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q4_K_S)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q4_K_S.gguf",
+						"size": "40.3 GB",
+						"disk_gb": 40.3,
+						"vram_gb": 41.1
+					}
+				},
+				"Q5_K_S": {
+					"Llama-3.3-70B-Q5_K_S.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"name": "Llama-3.3-70B (Q5_K_S)",
+						"url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-Q5_K_S.gguf",
+						"size": "48.7 GB",
+						"disk_gb": 48.7,
+						"vram_gb": 49.5
+					}
+				}
+			}
+		},
+		"DeepSeek-R1-14B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"DeepSeek-R1-14B-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "DeepSeek R1 Distill Qwen 14B (Q4_K_M)",
+						"url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+						"size": "9.0 GB",
+						"disk_gb": 9,
+						"vram_gb": 10,
+						"ram_gb": 2
+					}
+				},
+				"F16": {
+					"DeepSeek-R1-14B-F16.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "DeepSeek-R1-14B (F16)",
+						"url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-F16.gguf",
+						"size": "29.5 GB",
+						"disk_gb": 29.5,
+						"vram_gb": 30.3
+					}
+				},
+				"Q2_K": {
+					"DeepSeek-R1-14B-Q2_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "DeepSeek-R1-14B (Q2_K)",
+						"url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q2_K.gguf",
+						"size": "5.8 GB",
+						"disk_gb": 5.8,
+						"vram_gb": 6.6
+					}
+				},
+				"Q2_K_L": {
+					"DeepSeek-R1-14B-Q2_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "DeepSeek-R1-14B (Q2_K_L)",
+						"url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q2_K_L.gguf",
+						"size": "6.0 GB",
+						"disk_gb": 6.0,
+						"vram_gb": 6.8
+					}
+				},
+				"Q3_K_M": {
+					"DeepSeek-R1-14B-Q3_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "DeepSeek-R1-14B (Q3_K_M)",
+						"url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q3_K_M.gguf",
+						"size": "7.3 GB",
+						"disk_gb": 7.3,
+						"vram_gb": 8.1
+					}
+				},
+				"Q5_K_M": {
+					"DeepSeek-R1-14B-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "DeepSeek-R1-14B (Q5_K_M)",
+						"url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q5_K_M.gguf",
+						"size": "10.5 GB",
+						"disk_gb": 10.5,
+						"vram_gb": 11.3
+					}
+				},
+				"Q6_K": {
+					"DeepSeek-R1-14B-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "DeepSeek-R1-14B (Q6_K)",
+						"url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q6_K.gguf",
+						"size": "12.1 GB",
+						"disk_gb": 12.1,
+						"vram_gb": 12.9
+					}
+				},
+				"Q8_0": {
+					"DeepSeek-R1-14B-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "DeepSeek-R1-14B (Q8_0)",
+						"url": "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q8_0.gguf",
+						"size": "15.7 GB",
+						"disk_gb": 15.7,
+						"vram_gb": 16.5
+					}
+				}
+			}
+		},
+		"Phi-4": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"Phi-4-Q4_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Phi-4 (Q4_K_M)",
+						"url": "https://huggingface.co/unsloth/phi-4-GGUF/resolve/main/phi-4-Q4_K_M.gguf",
+						"size": "9.1 GB",
+						"disk_gb": 9.1,
+						"vram_gb": 10,
+						"ram_gb": 2
+					}
+				},
+				"F16": {
+					"Phi-4-F16.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Phi-4 (F16)",
+						"url": "https://huggingface.co/unsloth/phi-4-GGUF/resolve/main/phi-4-F16.gguf",
+						"size": "29.3 GB",
+						"disk_gb": 29.3,
+						"vram_gb": 30.1
+					}
+				},
+				"Q2_K": {
+					"Phi-4-Q2_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Phi-4 (Q2_K)",
+						"url": "https://huggingface.co/unsloth/phi-4-GGUF/resolve/main/phi-4-Q2_K.gguf",
+						"size": "5.6 GB",
+						"disk_gb": 5.6,
+						"vram_gb": 6.4
+					}
+				},
+				"Q2_K_L": {
+					"Phi-4-Q2_K_L.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Phi-4 (Q2_K_L)",
+						"url": "https://huggingface.co/unsloth/phi-4-GGUF/resolve/main/phi-4-Q2_K_L.gguf",
+						"size": "5.7 GB",
+						"disk_gb": 5.7,
+						"vram_gb": 6.5
+					}
+				},
+				"Q3_K_M": {
+					"Phi-4-Q3_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Phi-4 (Q3_K_M)",
+						"url": "https://huggingface.co/unsloth/phi-4-GGUF/resolve/main/phi-4-Q3_K_M.gguf",
+						"size": "7.2 GB",
+						"disk_gb": 7.2,
+						"vram_gb": 8.0
+					}
+				},
+				"Q5_K_M": {
+					"Phi-4-Q5_K_M.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Phi-4 (Q5_K_M)",
+						"url": "https://huggingface.co/unsloth/phi-4-GGUF/resolve/main/phi-4-Q5_K_M.gguf",
+						"size": "10.4 GB",
+						"disk_gb": 10.4,
+						"vram_gb": 11.2
+					}
+				},
+				"Q6_K": {
+					"Phi-4-Q6_K.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Phi-4 (Q6_K)",
+						"url": "https://huggingface.co/unsloth/phi-4-GGUF/resolve/main/phi-4-Q6_K.gguf",
+						"size": "12.0 GB",
+						"disk_gb": 12.0,
+						"vram_gb": 12.8
+					}
+				},
+				"Q8_0": {
+					"Phi-4-Q8_0.gguf": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 2,
+						"name": "Phi-4 (Q8_0)",
+						"url": "https://huggingface.co/unsloth/phi-4-GGUF/resolve/main/phi-4-Q8_0.gguf",
+						"size": "15.6 GB",
+						"disk_gb": 15.6,
+						"vram_gb": 16.4
+					}
+				}
+			}
+		},
+		"Wan2.1-1.3B": {
+			"category": "video",
+			"quantizations": {
+				"default": {
+					"Wan-AI/Wan2.1-T2V-1.3B-Diffusers": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"vidspeed"
+						],
+						"name": "Wan 2.1 T2V 1.3B",
+						"url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+						"size": "9 GB",
+						"disk_gb": 9,
+						"vram_gb": 8,
+						"ram_gb": 16
+					}
+				}
+			}
+		},
+		"LTX-Video": {
+			"category": "video",
+			"quantizations": {
+				"default": {
+					"Lightricks/LTX-Video": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"vidspeed"
+						],
+						"name": "LTX-Video",
+						"url": "https://huggingface.co/Lightricks/LTX-Video",
+						"size": "10 GB",
+						"disk_gb": 10,
+						"vram_gb": 14,
+						"ram_gb": 16
+					}
+				}
+			}
+		},
+		"XTTS-v2": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"coqui/XTTS-v2": {
+						"engine": "pytorch",
+						"benchmarks": [],
+						"name": "XTTS-v2 (Coqui)",
+						"url": "https://huggingface.co/coqui/XTTS-v2",
+						"size": "1.9 GB",
+						"disk_gb": 1.9,
+						"vram_gb": 4,
+						"ram_gb": 4
+					}
+				}
+			}
+		},
+		"Whisper small": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"ggml-small.bin": {
+						"engine": "whisper.cpp",
+						"benchmarks": [
+							"stt",
+							"sttq"
+						],
+						"name": "Whisper small (whisper.cpp)",
+						"url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin",
+						"size": "470 MB",
+						"disk_gb": 0.5,
+						"vram_gb": 0.9,
+						"ram_gb": 1
+					}
+				}
+			}
+		},
+		"Whisper large-v3": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"ggml-large-v3.bin": {
+						"engine": "whisper.cpp",
+						"benchmarks": [
+							"stt",
+							"sttq"
+						],
+						"name": "Whisper large-v3 (whisper.cpp)",
+						"url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3.bin",
+						"size": "3.1 GB",
+						"disk_gb": 3.1,
+						"vram_gb": 4,
+						"ram_gb": 4
+					}
+				}
+			}
+		},
+		"faster-whisper large-v3": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"Systran/faster-whisper-large-v3": {
+						"engine": "ctranslate2",
+						"benchmarks": [
+							"stt",
+							"sttq"
+						],
+						"name": "faster-whisper large-v3",
+						"url": "https://huggingface.co/Systran/faster-whisper-large-v3",
+						"size": "3.1 GB",
+						"disk_gb": 3.1,
+						"vram_gb": 3.8,
+						"ram_gb": 4
+					}
+				}
+			}
+		},
+		"Parakeet": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"nvidia/parakeet-tdt-0.6b-v2": {
+						"engine": "nemo",
+						"benchmarks": [],
+						"name": "Parakeet TDT 0.6B v2",
+						"url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+						"size": "2.4 GB",
+						"disk_gb": 2.4,
+						"vram_gb": 2.1,
+						"ram_gb": 4
+					}
+				}
+			}
+		},
+		"Kokoro": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"kokoro-v1.0.onnx": {
+						"engine": "onnx-runtime",
+						"benchmarks": [
+							"tts"
+						],
+						"name": "Kokoro 82M TTS (ONNX v1.0)",
+						"url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+						"size": "325 MB",
+						"extra": [
+							"https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+						],
+						"disk_gb": 0.36,
+						"vram_gb": 0,
+						"ram_gb": 1.2
+					}
+				}
+			}
+		},
+		"Piper medium": {
+			"category": "audio",
+			"quantizations": {
+				"default": {
+					"es_ES-davefx-medium.onnx": {
+						"engine": "piper-onnx",
+						"benchmarks": [
+							"tts"
+						],
+						"name": "Piper medium (es_ES davefx)",
+						"url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
+						"size": "60 MB",
+						"disk_gb": 0.06,
+						"vram_gb": 0,
+						"ram_gb": 0.3,
+						"extra": [
+							"https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json"
+						]
+					}
+				}
+			}
+		},
+		"gemma4:e2b": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"gemma4:e2b": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Gemma 4 E2B (Ollama)",
+						"url": "https://ollama.com/library/gemma4",
+						"size": "4.6 GB",
+						"disk_gb": 4.6,
+						"vram_gb": 5.5,
+						"ram_gb": 8
+					}
+				},
+				"Q8_0": {
+					"gemma4:e2b-it-q8_0": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 8,
+						"url": "https://ollama.com/library/gemma4",
+						"name": "gemma4:e2b Q8_0 (Ollama)",
+						"size": "6.0 GB",
+						"disk_gb": 6.0,
+						"vram_gb": 6.8
+					}
+				}
+			}
+		},
+		"Llama-3.2-3B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"llama3.2:3b": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Llama 3.2 3B (Ollama)",
+						"url": "https://ollama.com/library/llama3.2",
+						"size": "2.0 GB",
+						"disk_gb": 2.0,
+						"vram_gb": 2.6,
+						"ram_gb": 1
+					}
+				},
+				"Q8_0": {
+					"llama3.2:3b-instruct-q8_0": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/llama3.2",
+						"name": "Llama-3.2-3B Q8_0 (Ollama)",
+						"size": "3.4 GB",
+						"disk_gb": 3.4,
+						"vram_gb": 4.2
+					}
+				},
+				"FP16": {
+					"llama3.2:3b-instruct-fp16": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/llama3.2",
+						"name": "Llama-3.2-3B FP16 (Ollama)",
+						"size": "6.4 GB",
+						"disk_gb": 6.4,
+						"vram_gb": 7.2
+					}
+				}
+			}
+		},
+		"Qwen3-4B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"qwen3:4b": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Qwen3 4B (Ollama)",
+						"url": "https://ollama.com/library/qwen3",
+						"size": "2.6 GB",
+						"disk_gb": 2.6,
+						"vram_gb": 3.2,
+						"ram_gb": 1
+					}
+				},
+				"Q8_0": {
+					"qwen3:4b-q8_0": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/qwen3",
+						"name": "Qwen3-4B Q8_0 (Ollama)",
+						"size": "4.4 GB",
+						"disk_gb": 4.4,
+						"vram_gb": 5.2
+					}
+				},
+				"FP16": {
+					"qwen3:4b-fp16": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/qwen3",
+						"name": "Qwen3-4B FP16 (Ollama)",
+						"size": "8.1 GB",
+						"disk_gb": 8.1,
+						"vram_gb": 8.9
+					}
+				}
+			}
+		},
+		"Qwen2.5-3B": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"qwen2.5:3b": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "Qwen2.5 3B (Ollama)",
+						"url": "https://ollama.com/library/qwen2.5",
+						"size": "1.9 GB",
+						"disk_gb": 1.9,
+						"vram_gb": 2.4,
+						"ram_gb": 1
+					}
+				},
+				"Q8_0": {
+					"qwen2.5:3b-instruct-q8_0": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/qwen2.5",
+						"name": "Qwen2.5-3B Q8_0 (Ollama)",
+						"size": "3.3 GB",
+						"disk_gb": 3.3,
+						"vram_gb": 4.1
+					}
+				},
+				"FP16": {
+					"qwen2.5:3b-instruct-fp16": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 1,
+						"url": "https://ollama.com/library/qwen2.5",
+						"name": "Qwen2.5-3B FP16 (Ollama)",
+						"size": "6.2 GB",
+						"disk_gb": 6.2,
+						"vram_gb": 7.0
+					}
+				}
+			}
+		},
+		"SmolLM2-135M": {
+			"category": "text_code",
+			"quantizations": {
+				"Q4_K_M": {
+					"smollm2:135m": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"name": "SmolLM2 135M (Ollama)",
+						"url": "https://ollama.com/library/smollm2",
+						"size": "0.27 GB",
+						"disk_gb": 0.27,
+						"vram_gb": 0.4,
+						"ram_gb": 0.5
+					}
+				},
+				"Q8_0": {
+					"smollm2:135m-instruct-q8_0": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 0.5,
+						"url": "https://ollama.com/library/smollm2",
+						"name": "SmolLM2-135M Q8_0 (Ollama)",
+						"size": "0.1 GB",
+						"disk_gb": 0.1,
+						"vram_gb": 0.9
+					}
+				},
+				"FP16": {
+					"smollm2:135m-instruct-fp16": {
+						"engine": "ollama",
+						"benchmarks": [
+							"speed"
+						],
+						"ram_gb": 0.5,
+						"url": "https://ollama.com/library/smollm2",
+						"name": "SmolLM2-135M FP16 (Ollama)",
+						"size": "0.3 GB",
+						"disk_gb": 0.3,
+						"vram_gb": 1.1
+					}
+				}
+			}
+		},
+		"SVD-XT-1.1": {
+			"category": "video",
+			"quantizations": {
+				"FP16": {
+					"SVD-XT-1.1-FP16": {
+						"engine": "diffusers",
+						"benchmarks": [],
+						"gated": true,
+						"size": "9.5 GB",
+						"disk_gb": 9.5,
+						"vram_gb": 16,
+						"ram_gb": 16,
+						"name": "Stable Video Diffusion XT",
+						"url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/main/svd_xt_1_1.safetensors"
+					}
+				},
+				"default": {
+					"stabilityai/stable-video-diffusion-img2vid-xt-1-1": {
+						"engine": "diffusers",
+						"benchmarks": [
+							"vidspeed"
+						],
+						"gated": true,
+						"size": "9.5 GB",
+						"disk_gb": 9.5,
+						"vram_gb": 16,
+						"ram_gb": 16,
+						"name": "Stable Video Diffusion XT 1.1",
+						"url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1",
+						"input": "imagen"
+					}
+				}
+			}
+		}
+	}
+}

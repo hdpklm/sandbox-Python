@@ -1,0 +1,8 @@
+{
+	"group": "training",
+	"kind": "exec",
+	"title": "Entrenamiento: tokens por hora",
+	"required": [
+		"tph"
+	]
+}

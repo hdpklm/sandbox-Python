@@ -1,0 +1,28 @@
+{
+	"group": "vidspeed",
+	"kind": "exec",
+	"title": "Segundos de vídeo por minuto",
+	"required": [
+		"rate"
+	],
+	"prompts": [
+		{
+			"title": "Coche de juguete en la playa",
+			"prompt": "a red toy car driving along a sandy beach, sunny day",
+			"image": "video_inicio.png",
+			"default": true
+		},
+		{
+			"title": "Olas contra las rocas",
+			"prompt": "ocean waves crashing on rocks, slow motion, golden hour"
+		},
+		{
+			"title": "Gato en el salón",
+			"prompt": "a cat walking across a sunny living room, handheld camera"
+		},
+		{
+			"title": "Dron sobre una ciudad",
+			"prompt": "aerial drone shot flying over a city at sunset"
+		}
+	]
+}

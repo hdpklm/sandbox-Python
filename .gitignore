@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+LLM_Test/claude/logs/
+LLM_Test/gemini/logs/

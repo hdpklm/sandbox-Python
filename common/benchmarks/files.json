@@ -1,0 +1,50 @@
+{
+	"group": "files",
+	"kind": "quiz",
+	"title": "Formatos (archivos)",
+	"questions": [
+		{
+			"q": "Escribe un objeto JSON válido con la clave a y el valor 1, sin explicación.",
+			"a": [
+				"\"a\"",
+				"1"
+			],
+			"task": "JSON"
+		},
+		{
+			"q": "Escribe un título de nivel 1 en Markdown con la palabra Hola, sin explicación.",
+			"a": [
+				"# hola"
+			],
+			"task": "Markdown"
+		},
+		{
+			"q": "Escribe una etiqueta HTML de párrafo con la palabra Hola, sin explicación.",
+			"a": [
+				"<p>"
+			],
+			"task": "HTML"
+		},
+		{
+			"q": "Escribe una línea CSV con los valores a, b y c, sin explicación.",
+			"a": [
+				"a,b,c"
+			],
+			"task": "CSV"
+		},
+		{
+			"q": "Escribe una clave YAML llamada nombre con el valor Ana, sin explicación.",
+			"a": [
+				"nombre: ana"
+			],
+			"task": "YAML"
+		},
+		{
+			"q": "Escribe un elemento XML llamado x con el texto hola, sin explicación.",
+			"a": [
+				"<x>"
+			],
+			"task": "XML"
+		}
+	]
+}

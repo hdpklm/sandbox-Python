@@ -1,0 +1,46 @@
+{
+	"group": "tts",
+	"kind": "exec",
+	"title": "Text to Speech: veces tiempo real",
+	"required": [
+		"rate"
+	],
+	"prompts": [
+		{
+			"title": "Zorro (español)",
+			"lang": "es",
+			"prompt": "El rápido zorro marrón salta sobre el perro perezoso mientras amanece en la ciudad.",
+			"default": true
+		},
+		{
+			"title": "Prueba de síntesis (español)",
+			"lang": "es",
+			"prompt": "Esta es una prueba de síntesis de voz para medir cuántas veces más rápido que el tiempo real se genera el audio.",
+			"default": true
+		},
+		{
+			"title": "Resultados (español)",
+			"lang": "es",
+			"prompt": "Mañana por la mañana revisaremos los resultados del experimento con todo el equipo.",
+			"default": true
+		},
+		{
+			"title": "Fox (English)",
+			"lang": "en",
+			"prompt": "The quick brown fox jumps over the lazy dog while the sun rises over the city.",
+			"default": true
+		},
+		{
+			"title": "Synthesis test (English)",
+			"lang": "en",
+			"prompt": "This is a speech synthesis test to measure how many times faster than real time the audio is generated.",
+			"default": true
+		},
+		{
+			"title": "Results (English)",
+			"lang": "en",
+			"prompt": "Tomorrow morning we will review the results of the experiment with the whole team.",
+			"default": true
+		}
+	]
+}

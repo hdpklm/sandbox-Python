@@ -1,0 +1,47 @@
+{
+	"group": "bio",
+	"kind": "quiz",
+	"title": "Biología",
+	"questions": [
+		{
+			"q": "¿Qué orgánulo produce la energía de la célula?",
+			"a": [
+				"mitocondria"
+			]
+		},
+		{
+			"q": "¿Qué molécula contiene la información genética?",
+			"a": [
+				"adn",
+				"dna"
+			]
+		},
+		{
+			"q": "¿Cuántos cromosomas tiene una célula humana normal? Responde solo el número.",
+			"a": [
+				"46"
+			]
+		},
+		{
+			"q": "¿Qué proceso usan las plantas para producir su alimento con luz?",
+			"a": [
+				"fotosintesis",
+				"fotosíntesis"
+			]
+		},
+		{
+			"q": "¿Cuál es el órgano que bombea la sangre?",
+			"a": [
+				"corazon",
+				"corazón"
+			]
+		},
+		{
+			"q": "¿A qué reino pertenecen las setas?",
+			"a": [
+				"hongos",
+				"fungi"
+			]
+		}
+	]
+}

@@ -1,0 +1,52 @@
+{
+	"group": "concepts",
+	"kind": "quiz",
+	"title": "Conceptos",
+	"questions": [
+		{
+			"q": "¿Qué significa HTTP? Responde la expresión completa en inglés.",
+			"a": [
+				"hypertext transfer protocol"
+			],
+			"task": "Redes y protocolos"
+		},
+		{
+			"q": "¿Qué capa del modelo OSI es la de transporte? Responde solo el número.",
+			"a": [
+				"4",
+				"cuatro"
+			],
+			"task": "Redes y protocolos"
+		},
+		{
+			"q": "¿Qué protocolo traduce nombres de dominio a direcciones IP? Responde las siglas.",
+			"a": [
+				"dns"
+			],
+			"task": "Redes y protocolos"
+		},
+		{
+			"q": "¿Qué significa la S de SOLID? Responde el nombre del principio.",
+			"a": [
+				"single responsibility",
+				"responsabilidad unica",
+				"responsabilidad única"
+			],
+			"task": "Arquitectura de software"
+		},
+		{
+			"q": "¿Qué patrón separa modelo, vista y controlador? Responde las siglas.",
+			"a": [
+				"mvc"
+			],
+			"task": "Arquitectura de software"
+		},
+		{
+			"q": "¿Qué es la media de 2, 4 y 6? Responde solo el número.",
+			"a": [
+				"4"
+			],
+			"task": "Estadística básica"
+		}
+	]
+}

@@ -1,0 +1,48 @@
+{
+	"group": "code",
+	"kind": "quiz",
+	"title": "Programación",
+	"questions": [
+		{
+			"q": "En Python, ¿qué función devuelve la longitud de una lista?",
+			"a": [
+				"len"
+			]
+		},
+		{
+			"q": "¿Qué palabra clave define una función en Python?",
+			"a": [
+				"def"
+			]
+		},
+		{
+			"q": "¿Qué estructura de datos funciona por LIFO?",
+			"a": [
+				"pila",
+				"stack"
+			]
+		},
+		{
+			"q": "¿Cuál es la complejidad temporal de la búsqueda binaria?",
+			"a": [
+				"log n",
+				"logn",
+				"o(log"
+			]
+		},
+		{
+			"q": "En JavaScript, ¿qué operador compara valor y tipo?",
+			"a": [
+				"==="
+			]
+		},
+		{
+			"q": "¿Qué comando de git crea una nueva rama? Responde el comando completo.",
+			"a": [
+				"git branch",
+				"git checkout -b",
+				"git switch -c"
+			]
+		}
+	]
+}

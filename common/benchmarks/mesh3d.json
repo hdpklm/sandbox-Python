@@ -1,0 +1,148 @@
+{
+	"group": "mesh3d",
+	"kind": "cad",
+	"title": "Objetos 3D con piezas básicas",
+	"required": [
+		"rate",
+		"pass"
+	],
+	"objects": [
+		{"id": "casa", "name": "una casa simple", "parts": [
+			["box", 1, "cuerpo", "size 40 x 40 x 25", null, "apoyado en el suelo"],
+			["pyramid", 1, "tejado", "size 44 x 44 x 18", "on:cuerpo", "encima del cuerpo"],
+			["box", 1, "puerta", "size 2 x 8 x 14", "front:cuerpo", "pegada a la pared delantera, tocando el suelo"],
+			["box", 2, "ventana", "size 2 x 7 x 7", "front:cuerpo", "pegadas a la pared delantera, a los lados de la puerta"],
+			["cylinder", 1, "chimenea", "radius 3, height 14, axis z", "above:tejado", "atravesando el tejado"]
+		]},
+		{"id": "barco", "name": "el barco de pruebas de impresión 3D (3DBenchy) simplificado", "parts": [
+			["box", 1, "casco", "size 50 x 24 x 10", null, "apoyado en el suelo"],
+			["prism", 1, "proa", "size 14 x 24 x 10", "front:casco", "delante del casco, a la misma altura"],
+			["box", 1, "cabina", "size 18 x 16 x 14", "on:casco", "encima del casco"],
+			["box", 1, "techo", "size 22 x 20 x 3", "on:cabina", "encima de la cabina"],
+			["cylinder", 1, "chimenea", "radius 3, height 10, axis z", "on:techo", "encima del techo"]
+		]},
+		{"id": "cubo", "name": "un cubo de 20 mm de lado", "bbox": [20, 20, 20], "parts": [["box", 1, "cubo", "size 20 x 20 x 20", null, "apoyado en el suelo"]]},
+		{"id": "cilindro", "name": "un cilindro", "bbox": [20, 20, 30], "parts": [["cylinder", 1, "cilindro", "radius 10, height 30, axis z", null, "de pie en el suelo"]]},
+		{"id": "esfera", "name": "una esfera", "bbox": [30, 30, 30], "parts": [["sphere", 1, "esfera", "radius 15", null, "apoyada en el suelo"]]},
+		{"id": "piramide", "name": "una pirámide", "bbox": [30, 30, 25], "parts": [["pyramid", 1, "piramide", "size 30 x 30 x 25", null, "apoyada en el suelo"]]},
+		{"id": "coche", "name": "un coche simple", "parts": [
+			["box", 1, "chasis", "size 50 x 24 x 10", null, "su cara inferior está en z=5"],
+			["box", 1, "cabina", "size 26 x 22 x 10", "on:chasis", "encima del chasis"],
+			["cylinder", 4, "rueda", "radius 6, height 4, axis y", "side:chasis", "dos a cada lado del chasis, apoyadas en el suelo"]
+		]},
+		{"id": "cohete", "name": "un cohete", "parts": [
+			["cylinder", 1, "fuselaje", "radius 8, height 50, axis z", null, "de pie en el suelo"],
+			["cone", 1, "punta", "radius 8, height 16, axis z", "on:fuselaje", "encima del fuselaje"],
+			["prism", 3, "aleta", "size 8 x 3 x 14", "base:fuselaje", "pegadas por fuera a la parte baja del fuselaje"]
+		]},
+		{"id": "avion", "name": "un avión", "parts": [
+			["cylinder", 1, "fuselaje", "radius 5, height 60, axis x", null, "horizontal, con el centro en z=10"],
+			["cone", 1, "morro", "radius 5, height 10, axis x", "front:fuselaje", "delante del fuselaje"],
+			["box", 2, "ala", "size 14 x 30 x 2", "side:fuselaje", "una a cada lado, en el centro del fuselaje"],
+			["box", 2, "estabilizador", "size 7 x 12 x 2", "side:fuselaje", "uno a cada lado, en la cola"],
+			["prism", 1, "deriva", "size 10 x 2 x 12", "on:fuselaje", "encima de la cola"]
+		]},
+		{"id": "mesa", "name": "una mesa", "parts": [
+			["box", 1, "tablero", "size 60 x 40 x 4", null, "su cara inferior está en z=30"],
+			["cylinder", 4, "pata", "radius 3, height 30, axis z", "under:tablero", "bajo las cuatro esquinas del tablero, tocando el suelo"]
+		]},
+		{"id": "cama", "name": "una cama", "parts": [
+			["box", 1, "colchon", "size 60 x 36 x 8", null, "su cara inferior está en z=8"],
+			["box", 1, "cabecero", "size 3 x 36 x 22", "back:colchon", "de pie, pegado al extremo trasero del colchón"],
+			["box", 1, "almohada", "size 12 x 28 x 4", "on:colchon", "encima del colchón, en el extremo trasero"],
+			["cylinder", 4, "pata", "radius 2, height 8, axis z", "under:colchon", "bajo las cuatro esquinas del colchón"]
+		]},
+		{"id": "sofa", "name": "un sofá", "parts": [
+			["box", 1, "base", "size 28 x 60 x 12", null, "apoyada en el suelo"],
+			["box", 1, "respaldo", "size 6 x 60 x 20", "on:base", "encima de la base, en su borde trasero"],
+			["box", 2, "brazo", "size 22 x 6 x 10", "side:base", "encima de la base, uno en cada lado (+y y -y), delante del respaldo"]
+		]},
+		{"id": "escritorio", "name": "un escritorio", "parts": [
+			["box", 1, "tablero", "size 40 x 70 x 3", null, "su cara inferior está en z=30"],
+			["cylinder", 4, "pata", "radius 2, height 30, axis z", "under:tablero", "bajo las cuatro esquinas del tablero, tocando el suelo"],
+			["box", 1, "cajon", "size 30 x 20 x 10", "under:tablero", "colgado justo debajo del tablero, hacia un lado"]
+		]},
+		{"id": "camion", "name": "un camión", "parts": [
+			["box", 1, "chasis", "size 70 x 24 x 6", null, "su cara inferior está en z=6"],
+			["box", 1, "cabina", "size 20 x 24 x 18", "on:chasis", "encima del chasis, en la parte delantera"],
+			["box", 1, "carga", "size 44 x 24 x 22", "on:chasis", "encima del chasis, en la parte trasera"],
+			["cylinder", 6, "rueda", "radius 6, height 4, axis y", "side:chasis", "tres a cada lado del chasis, apoyadas en el suelo"]
+		]},
+		{"id": "tren", "name": "una locomotora de tren", "parts": [
+			["box", 1, "plataforma", "size 70 x 20 x 4", null, "su cara inferior está en z=6"],
+			["cylinder", 1, "caldera", "radius 9, height 44, axis x", "on:plataforma", "tumbada encima de la plataforma, en la parte delantera"],
+			["box", 1, "cabina", "size 22 x 20 x 24", "on:plataforma", "encima de la plataforma, en la parte trasera"],
+			["cylinder", 1, "chimenea", "radius 3, height 10, axis z", "on:caldera", "encima de la caldera, cerca de la parte delantera"],
+			["cylinder", 6, "rueda", "radius 5, height 3, axis y", "side:plataforma", "tres a cada lado, apoyadas en el suelo"]
+		]},
+		{"id": "submarino", "name": "un submarino", "parts": [
+			["cylinder", 1, "casco", "radius 10, height 60, axis x", null, "horizontal, con el centro en z=10"],
+			["sphere", 1, "proa", "radius 10", "front:casco", "en el extremo delantero del casco"],
+			["sphere", 1, "popa", "radius 10", "back:casco", "en el extremo trasero del casco"],
+			["box", 1, "torre", "size 16 x 10 x 10", "on:casco", "encima del centro del casco"],
+			["cylinder", 1, "periscopio", "radius 1.5, height 10, axis z", "on:torre", "encima de la torre"]
+		]},
+		{"id": "ovni", "name": "un ovni (platillo volante)", "parts": [
+			["cylinder", 1, "disco", "radius 30, height 6, axis z", null, "plano, con su cara inferior en z=15"],
+			["sphere", 1, "cupula", "radius 12", "above:disco", "centrada sobre la cara superior del disco"],
+			["cylinder", 3, "pata", "radius 2, height 15, axis z", "under:disco", "bajo el disco, tocando el suelo"]
+		]},
+		{"id": "castillo", "name": "un castillo", "parts": [
+			["box", 1, "muralla", "size 50 x 50 x 20", null, "apoyada en el suelo, centrada en x=0 y=0"],
+			["cylinder", 4, "torre", "radius 7, height 32, axis z", "touch:muralla", "una en cada esquina de la muralla, desde el suelo"],
+			["cone", 4, "tejado", "radius 9, height 12, axis z", "on:torre", "uno encima de cada torre"],
+			["box", 1, "puerta", "size 2 x 10 x 12", "front:muralla", "pegada a la pared delantera, tocando el suelo"]
+		]},
+		{"id": "iglesia", "name": "una iglesia", "parts": [
+			["box", 1, "nave", "size 50 x 30 x 22", null, "apoyada en el suelo, centrada en x=0 y=0"],
+			["box", 1, "torre", "size 14 x 14 x 44", "front:nave", "pegada por fuera a la pared delantera, desde el suelo"],
+			["pyramid", 1, "aguja", "size 16 x 16 x 16", "on:torre", "encima de la torre"],
+			["box", 1, "palo", "size 2 x 2 x 12", "on:aguja", "palo vertical de la cruz, sobre la punta de la aguja"],
+			["box", 1, "travesano", "size 2 x 8 x 2", "touch:palo", "cruzando el palo cerca de arriba"]
+		]},
+		{"id": "faro", "name": "un faro", "parts": [
+			["cylinder", 1, "base", "radius 14, height 8, axis z", null, "apoyada en el suelo"],
+			["cylinder", 1, "torre", "radius 8, height 44, axis z", "on:base", "encima de la base"],
+			["sphere", 1, "luz", "radius 6", "on:torre", "encima de la torre"],
+			["cone", 1, "tejado", "radius 8, height 8, axis z", "on:luz", "encima de la luz"]
+		]},
+		{"id": "molino", "name": "un molino de viento", "parts": [
+			["cylinder", 1, "torre", "radius 14, height 40, axis z", null, "apoyada en el suelo, centrada en x=0 y=0"],
+			["cone", 1, "tejado", "radius 16, height 14, axis z", "on:torre", "encima de la torre"],
+			["box", 2, "vertical", "size 2 x 5 x 18", "front:torre", "aspas delante de la torre (x=15, y=0): una con centro z=39 y otra con centro z=21"],
+			["box", 2, "horizontal", "size 2 x 18 x 5", "front:torre", "aspas delante de la torre (x=15, z=30): una con centro y=9 y otra con centro y=-9"]
+		]},
+		{"id": "pozo", "name": "un pozo de agua", "parts": [
+			["cylinder", 1, "muro", "radius 15, height 14, axis z", null, "apoyado en el suelo, centrado en x=0 y=0"],
+			["box", 2, "poste", "size 3 x 3 x 24", "side:muro", "de pie encima del muro, uno en y=13 y otro en y=-13"],
+			["prism", 1, "tejado", "size 22 x 34 x 10", "on:poste", "encima de los dos postes"]
+		]},
+		{"id": "muneco", "name": "un muñeco de nieve", "parts": [
+			["sphere", 1, "base", "radius 15", null, "apoyada en el suelo"],
+			["sphere", 1, "cuerpo", "radius 11", "on:base", "encima de la base"],
+			["sphere", 1, "cabeza", "radius 8", "on:cuerpo", "encima del cuerpo"],
+			["cone", 1, "nariz", "radius 2, height 8, axis x", "front:cabeza", "saliendo de la parte delantera de la cabeza"],
+			["cylinder", 1, "sombrero", "radius 6, height 8, axis z", "on:cabeza", "encima de la cabeza"]
+		]},
+		{"id": "robot", "name": "un robot", "parts": [
+			["box", 1, "torso", "size 16 x 24 x 28", null, "su cara inferior está en z=20"],
+			["box", 1, "cabeza", "size 14 x 16 x 14", "on:torso", "encima del torso"],
+			["sphere", 2, "ojo", "radius 2", "front:cabeza", "en la cara delantera de la cabeza, uno a cada lado"],
+			["cylinder", 2, "pierna", "radius 4, height 20, axis z", "under:torso", "bajo el torso, tocando el suelo"],
+			["cylinder", 2, "brazo", "radius 3, height 24, axis z", "side:torso", "pegados por fuera a los lados +y y -y del torso"]
+		]},
+		{"id": "seta", "name": "una seta", "parts": [
+			["cylinder", 1, "tallo", "radius 6, height 20, axis z", null, "de pie en el suelo"],
+			["cone", 1, "sombrero", "radius 18, height 14, axis z", "on:tallo", "encima del tallo"]
+		]},
+		{"id": "taza", "name": "una taza con asa", "parts": [
+			["cylinder", 1, "vaso", "radius 12, height 26, axis z", null, "de pie en el suelo, centrado en x=0 y=0"],
+			["box", 2, "union", "size 3 x 8 x 3", "side:vaso", "salen del lado +y del vaso (centro y=16): una con z=20 y otra con z=7"],
+			["box", 1, "agarre", "size 3 x 3 x 16", "touch:union", "vertical, uniendo por fuera las dos uniones (centro y=21)"]
+		]},
+		{"id": "martillo", "name": "un martillo", "parts": [
+			["cylinder", 1, "mango", "radius 3, height 50, axis z", null, "de pie en el suelo"],
+			["box", 1, "cabeza", "size 26 x 10 x 10", "on:mango", "encima del mango"]
+		]}
+	]
+}

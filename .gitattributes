@@ -1,0 +1,4 @@
+# cmd does not find `call :label` targets in a .bat with LF line endings: batch files keep CRLF on every checkout (the server serves them as they are on disk).
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf

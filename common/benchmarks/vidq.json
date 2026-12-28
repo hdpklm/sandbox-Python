@@ -1,0 +1,8 @@
+{
+	"group": "vidq",
+	"kind": "exec",
+	"title": "Calidad de vídeo",
+	"required": [
+		"pass"
+	]
+}

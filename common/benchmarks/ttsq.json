@@ -1,0 +1,8 @@
+{
+	"group": "ttsq",
+	"kind": "exec",
+	"title": "Calidad TTS",
+	"required": [
+		"pass"
+	]
+}

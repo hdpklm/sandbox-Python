@@ -1,0 +1,35 @@
+{
+	"group": "imgspeed",
+	"kind": "exec",
+	"title": "Imágenes por minuto",
+	"required": [
+		"rate"
+	],
+	"prompts": [
+		{
+			"title": "Astronauta a caballo en Marte",
+			"prompt": "a photo of an astronaut riding a horse on mars, highly detailed",
+			"default": true
+		},
+		{
+			"title": "Faro al atardecer",
+			"prompt": "a lighthouse on a rocky coast at sunset, dramatic clouds, photorealistic"
+		},
+		{
+			"title": "Retrato de un pescador",
+			"prompt": "close-up portrait of an old fisherman with a wool cap, soft window light, 85mm photo"
+		},
+		{
+			"title": "Calle cyberpunk",
+			"prompt": "a rainy cyberpunk street at night, neon signs, reflections on wet asphalt"
+		},
+		{
+			"title": "Foto de producto",
+			"prompt": "a ceramic coffee mug on a wooden table, studio product photo, white background"
+		},
+		{
+			"title": "Texto en la imagen",
+			"prompt": "a wooden sign in a forest that says 'HackLM', sharp focus"
+		}
+	]
+}

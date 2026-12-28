@@ -1,0 +1,46 @@
+{
+	"group": "chem",
+	"kind": "quiz",
+	"title": "Química",
+	"questions": [
+		{
+			"q": "¿Cuál es el símbolo químico del oro?",
+			"a": [
+				"au"
+			]
+		},
+		{
+			"q": "¿Cuál es la fórmula química del agua?",
+			"a": [
+				"h2o"
+			]
+		},
+		{
+			"q": "¿Qué gas respiramos principalmente, además del nitrógeno?",
+			"a": [
+				"oxigeno",
+				"oxígeno",
+				"oxygen"
+			]
+		},
+		{
+			"q": "¿Cuál es el número atómico del carbono? Responde solo el número.",
+			"a": [
+				"6"
+			]
+		},
+		{
+			"q": "¿Cómo se llama el pH de una sustancia neutra? Responde solo el número.",
+			"a": [
+				"7"
+			]
+		},
+		{
+			"q": "¿Qué elemento tiene el símbolo Na?",
+			"a": [
+				"sodio",
+				"sodium"
+			]
+		}
+	]
+}
