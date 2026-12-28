@@ -1,10 +1,14 @@
 """python -m unittest discover -s tests   (from the repository folder; needs numpy and Pillow, better with imageio-ffmpeg and pypdfium2)"""
 import importlib.util
 import json
+import struct
 import sys
 import tempfile
+import threading
+import tracemalloc
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).parent))
@@ -16,7 +20,28 @@ if "shared" not in sys.modules:
 
 import samples
 from shared import names
-from shared.media import docs, kinds, previews, ranges
+from shared.media import docs, kinds, mesh_preview, previews, ranges
+
+
+def dense_glb(path, side):
+	"""A coloured sphere of about 2 * side² triangles, like the ones TripoSR generates."""
+	import numpy
+	u, v = numpy.meshgrid(numpy.linspace(0, numpy.pi, side), numpy.linspace(0, 2 * numpy.pi, side), indexing="ij")
+	points = numpy.stack([numpy.sin(u) * numpy.cos(v), numpy.cos(u), numpy.sin(u) * numpy.sin(v)], -1).reshape(-1, 3).astype("<f4")
+	colors = numpy.full((len(points), 4), 255, "u1")
+	colors[:, 1:3] = 60
+	i = (numpy.arange(side - 1)[:, None] * side + numpy.arange(side - 1)).ravel()
+	faces = numpy.concatenate([numpy.stack([i, i + 1, i + side], 1), numpy.stack([i + 1, i + side + 1, i + side], 1)]).astype("<u4")
+	parts, views, at = [faces.tobytes(), points.tobytes(), colors.tobytes()], [], 0
+	for part in parts:
+		views.append({"buffer": 0, "byteOffset": at, "byteLength": len(part)})
+		at += len(part)
+	doc = json.dumps({"asset": {"version": "2.0"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0}], "buffers": [{"byteLength": at}], "bufferViews": views,
+		"meshes": [{"primitives": [{"attributes": {"POSITION": 1, "COLOR_0": 2}, "indices": 0}]}],
+		"accessors": [{"bufferView": 0, "componentType": 5125, "count": faces.size, "type": "SCALAR"}, {"bufferView": 1, "componentType": 5126, "count": len(points), "type": "VEC3"},
+			{"bufferView": 2, "componentType": 5121, "normalized": True, "count": len(points), "type": "VEC4"}]}).encode()
+	doc += b" " * (-len(doc) % 4)
+	path.write_bytes(b"glTF" + struct.pack("<II", 2, 28 + len(doc) + at) + struct.pack("<II", len(doc), 0x4E4F534A) + doc + struct.pack("<II", at, 0x004E4942) + b"".join(parts))
 
 
 class MediaTest(unittest.TestCase):
@@ -107,6 +132,56 @@ class MediaTest(unittest.TestCase):
 		self.assertEqual(ask("foto.png", thumb="1")[2], "image/webp")
 		self.assertEqual(ask("foto.png", info="1")[0], "json")
 		self.assertIsNone(ask("foto.png", page="../../x"))
+
+	def test_a_dense_object_fits_in_a_small_server(self):
+		# It took 440 MB: on a server with 1 GB Linux ended MySQL to make room (2026-12-28).
+		path = self.folder / "objeto_3.glb"
+		dense_glb(path, 600)
+		tracemalloc.start()
+		try:
+			mesh_preview.write_preview(path, self.cache / "denso.webp")
+			peak = tracemalloc.get_traced_memory()[1]
+		finally:
+			tracemalloc.stop()
+		self.assertLess(peak, 100 * 1024 * 1024)
+		path.unlink()
+
+	def test_objects_are_drawn_one_at_a_time(self):
+		running, most, guard = [], [], threading.Lock()
+
+		def draw(*_arguments, **_options):
+			with guard:
+				running.append(1)
+				most.append(len(running))
+			threading.Event().wait(0.05)
+			with guard:
+				running.pop()
+			return mock.Mock(returncode=1, stderr=b"")
+
+		with mock.patch("subprocess.run", side_effect=draw), self.assertLogs(mesh_preview._log, "WARNING"):
+			threads = [threading.Thread(target=mesh_preview.preview_isolated, args=(self.folder / f"o{n}.stl", self.cache / f"o{n}.webp")) for n in range(4)]
+			[t.start() for t in threads]
+			[t.join() for t in threads]
+		self.assertEqual((len(most), max(most)), (4, 1))
+
+	def test_a_failed_preview_is_tried_again(self):
+		# A failure (numpy missing, memory) was kept for ever: "Sin vista previa" even after fixing the cause.
+		path = self.folder / "reintento.stl"
+		path.write_bytes((self.folder / "toro.stl").read_bytes())
+		failed = mock.Mock(returncode=1, stderr=b"ModuleNotFoundError: No module named 'numpy'")
+		with mock.patch("subprocess.run", return_value=failed), self.assertLogs(mesh_preview._log, "WARNING") as log:
+			self.assertEqual(previews.variant(path, self.cache, {"thumb": "1"}), ("none",))
+		self.assertIn("No module named 'numpy'", log.output[0])
+		self.assertFalse([p for p in self.cache.iterdir() if p.name.startswith("reintento.stl")])
+		self.assertIsNone(previews.cached_info(path, self.cache))
+		self.assertEqual(previews.variant(path, self.cache, {"thumb": "1"})[0], "file")
+		# What the first version left behind does not count either.
+		previews.forget(path, self.cache)
+		(self.cache / "reintento.stl.json").write_text(json.dumps({"version": previews.INFO_VERSION, "info": {}}), encoding="utf-8")
+		(self.cache / "reintento.stl.webp.failed").write_text("failed", encoding="utf-8")
+		self.assertEqual(previews.variant(path, self.cache, {"thumb": "1"})[0], "file")
+		previews.forget(path, self.cache)
+		path.unlink()
 
 	def test_ranges(self):
 		self.assertEqual(ranges.parse_range("bytes=0-", 10), (0, 9))

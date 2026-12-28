@@ -113,9 +113,33 @@ const MediaView = {
 	picture(o, kind) {
 		const image = MediaView.el("img", { src: MediaView.extension(o.name) === "svg" ? o.url : MediaView.url(o, "thumb=1"), alt: o.caption || o.name, loading: "lazy", decoding: "async" });
 		image.addEventListener("load", () => image.classList.add("ready"), { once: true });
-		image.addEventListener("error", () => image.replaceWith(MediaView.el("span", { class: "mx-empty" },
-			MediaView.el("span", { class: "mx-icon", "aria-hidden": "true" }, MediaView.ICONS[kind]), MediaView.el("span", {}, "Sin vista previa"))), { once: true });
+		image.addEventListener("error", () => image.replaceWith(MediaView.missing(o, kind)), { once: true });
 		return image;
+	},
+
+	// In place of a picture that could not be made, with a button to ask the server for it again. The button goes away with it.
+	missing(o, kind) {
+		const text = MediaView.el("span", {}, "Sin vista previa");
+		const box = MediaView.el("span", { class: "mx-empty" }, MediaView.el("span", { class: "mx-icon", "aria-hidden": "true" }, MediaView.ICONS[kind]), text);
+		if (MediaView.extension(o.name) === "svg") return box;
+		const retry = (e) => {
+			// The card around it opens or plays the file.
+			e.preventDefault();
+			e.stopPropagation();
+			if (button.hidden) return;
+			button.hidden = true;
+			text.textContent = "Generando vista previa…";
+			const image = MediaView.el("img", { alt: o.caption || o.name });
+			image.addEventListener("load", () => { image.classList.add("ready"); box.replaceWith(image); }, { once: true });
+			image.addEventListener("error", () => { button.hidden = false; text.textContent = "Sin vista previa"; }, { once: true });
+			// Another address: the browser may remember the failed one.
+			image.src = MediaView.url(o, "thumb=1&retry=" + Date.now());
+		};
+		// Not a <button>: the card already is one.
+		const button = MediaView.el("span", { class: "mx-button mx-retry", role: "button", tabindex: "0", onclick: retry,
+			onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") retry(e); } }, "Generar vista previa");
+		box.append(button);
+		return box;
 	},
 
 	badge(text) {

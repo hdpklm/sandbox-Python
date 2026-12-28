@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import threading
+import time
 import wave
 from pathlib import Path
 
@@ -31,6 +32,8 @@ NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 _slots = threading.BoundedSemaphore(2)
 _locks: dict[str, threading.Lock] = {}
 _locks_guard = threading.Lock()
+# When each file last failed: requests that were already waiting for it share that answer, a later one tries again.
+_failed: dict[str, float] = {}
 # pdfium is not thread-safe.
 _pdf_lock = threading.Lock()
 
@@ -176,6 +179,11 @@ def _fresh(target: Path, source: Path) -> bool:
 	return target.is_file() and target.stat().st_mtime >= source.stat().st_mtime
 
 
+def expects_picture(name: str) -> bool:
+	"""Whether a file of this kind should have a thumbnail."""
+	return extension_of(name) == "pdf" or kind_of(name) in ("video", "model3d") or (kind_of(name) == "image" and extension_of(name) != "svg")
+
+
 def _picture(source: Path):
 	"""(Pillow image that represents the file, facts), either may be empty."""
 	from PIL import Image
@@ -242,7 +250,10 @@ def cached_info(source: Path, folder: Path) -> dict | None:
 		data = json.loads(path.read_text(encoding="utf-8"))
 	except (OSError, ValueError):
 		return None
-	return data.get("info") if isinstance(data, dict) and data.get("version") == INFO_VERSION and isinstance(data.get("info"), dict) else None
+	if not isinstance(data, dict) or data.get("version") != INFO_VERSION or not isinstance(data.get("info"), dict):
+		return None
+	# A file without the thumbnail it should have is a failed attempt, to be made again.
+	return None if expects_picture(source.name) and not data["info"].get("thumb") else data["info"]
 
 
 def info(source: Path, folder: Path) -> dict:
@@ -251,12 +262,24 @@ def info(source: Path, folder: Path) -> dict:
 	found = cached_info(source, folder)
 	if found is not None:
 		return found
+	key, asked = str(_info_file(source, folder)), time.monotonic()
 	with _lock_for(_info_file(source, folder)):
 		found = cached_info(source, folder)
 		if found is not None:
 			return found
-		with _slots:
+		if _failed.get(key, 0) > asked:
+			return {}
+		if kind_of(source.name) == "model3d":
+			# It has its own queue (mesh_preview): waiting there does not hold back the other kinds.
 			facts = _build(source, folder)
+		else:
+			with _slots:
+				facts = _build(source, folder)
+		if expects_picture(source.name) and not facts.get("thumb"):
+			if len(_failed) > 2000:
+				_failed.clear()
+			_failed[key] = time.monotonic()
+			return facts
 		try:
 			_write(_info_file(source, folder), json.dumps({"version": INFO_VERSION, "info": facts}).encode("utf-8"))
 		except OSError:
@@ -358,7 +381,7 @@ def number(value) -> int:
 
 
 def variant(source: Path, folder: Path, query: dict):
-	"""The light version of a file its URL asks for: ("file", path, media type), ("json", data) or None for the file itself.
+	"""The light version of a file its URL asks for: ("file", path, media type), ("json", data) ("none",) when the picture it asks for cannot be made, or None for the file itself.
 	?thumb=1 small picture · ?view=1 screen size · ?page=N of a PDF · ?info=1 its facts · ?doc=1 its text or tables."""
 	source, folder = Path(source), Path(folder)
 	if number(query.get("info")):
@@ -372,4 +395,7 @@ def variant(source: Path, folder: Path, query: dict):
 		made = thumbnail(source, folder)
 	elif number(query.get("view")):
 		made = view(source, folder)
-	return ("file", made, "image/webp") if made is not None else None
+	if made is not None:
+		return "file", made, "image/webp"
+	# Never the whole file instead of its picture: a 3D object weighs megabytes and an <img> cannot show it.
+	return ("none",) if number(query.get("thumb")) or number(query.get("page")) else None

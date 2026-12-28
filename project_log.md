@@ -6,3 +6,17 @@
 	- No había un repositorio común.
 - **Solución**:
 	- `common/`, `data/` y `names.py` vienen de HackLM; `media/` y `web/` unifican los visores de los dos proyectos.
+
+### 📝 Registro: [v0.1.1] - Miniaturas 3D con poca memoria y reintento
+- **date-time**: 2026-12-28 18:00:52
+- **Problema**:
+	- Al abrir varios objetos 3D en el VPS (961 MB de RAM) Linux cerró MySQL por falta de memoria.
+	- Una miniatura que fallaba una vez no se volvía a intentar nunca.
+- **Causa**:
+	- El renderizador procesaba la malla entera en `float64` / `int64`: 889 MB con 1.374.000 triángulos, y se dibujaban dos a la vez.
+	- El fallo quedaba en un `.failed` y en el `.json` de datos.
+- **Solución**:
+	- `mesh_preview.py`: dibujo por trozos en 32 bits (889 → 125 MB, misma imagen), uno a la vez, tope de 240 MB y `oom_score_adj` 1000 en Linux.
+	- `previews.py`: un fallo no se guarda y se reintenta al volver a pedirlo; `variant` devuelve `("none",)` en vez del archivo entero.
+	- `media.js`: botón «Generar vista previa», solo cuando no hay miniatura.
+	- Tests: memoria con una malla densa, un dibujo a la vez y reintento tras un fallo.

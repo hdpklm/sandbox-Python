@@ -18,6 +18,7 @@
 .mx-badge.left { right: auto; left: 8px; }
 .mx-icon { font-size: 34px; }
 .mx-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--mx-muted); font-size: 13px; }
+.mx-retry { color: var(--mx-ink); }
 .mx-play { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding-left: 4px; box-sizing: border-box; border-radius: 50%; background: rgba(15, 23, 42, .72); color: #fff; font-size: 20px; transition: transform .15s; }
 .mx-card:hover .mx-play { transform: scale(1.08); }
 .mx-video:is(video, img) { display: block; width: 100%; max-height: 420px; border-radius: 8px; background: #000; object-fit: contain; }
