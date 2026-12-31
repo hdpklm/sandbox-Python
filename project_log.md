@@ -20,3 +20,13 @@
 	- `previews.py`: un fallo no se guarda y se reintenta al volver a pedirlo; `variant` devuelve `("none",)` en vez del archivo entero.
 	- `media.js`: botón «Generar vista previa», solo cuando no hay miniatura.
 	- Tests: memoria con una malla densa, un dibujo a la vez y reintento tras un fallo.
+
+
+### 📝 Registro: [v0.1.2] - Playground común de HackLM y el Sandbox
+- **date-time**: 2026-12-31 11:43:08
+- **Problema**:
+	- Las dos webs necesitan el mismo playground sin duplicar código.
+- **Causa**:
+	- El Sandbox tenía uno propio, solo suyo, y HackLM ninguno.
+- **Solución**:
+	- `web/playground/` (interfaz), `common/runners/bench_playground.py` (generación) y `media/docs.py::plain_text` (texto de los adjuntos).

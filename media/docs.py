@@ -14,6 +14,7 @@ MAX_MEMBER_BYTES = 30 * 1024 * 1024
 MAX_ROWS, MAX_COLUMNS, MAX_SHEETS, MAX_BLOCKS = 500, 50, 10, 3000
 MAX_CELL = 500
 SNIPPET_LINES, SNIPPET_CHARS = 12, 600
+MAX_PLAIN_CHARS = 200_000
 
 
 def _tag(node) -> str:
@@ -165,6 +166,57 @@ def content(path: Path) -> dict:
 		return read_text(path)
 	except Exception as exc:
 		return {"type": "none", "error": str(exc)[:200] or "No se pudo leer el documento."}
+
+
+def _table_lines(rows: list) -> list[str]:
+	return ["| " + " | ".join(cell.replace("\n", " ").replace("|", "/") for cell in row) + " |" for row in rows]
+
+
+def _pdf_text(path: Path) -> str:
+	import pypdfium2
+	from . import previews
+	parts, size = [], 0
+	with previews._pdf_lock:
+		document = pypdfium2.PdfDocument(str(path))
+		try:
+			for number in range(len(document)):
+				page = document[number]
+				parts.append(f"[Página {number + 1}]\n" + page.get_textpage().get_text_range())
+				page.close()
+				size += len(parts[-1])
+				if size > MAX_PLAIN_CHARS:
+					break
+		finally:
+			document.close()
+	return "\n\n".join(parts).replace("\r\n", "\n")
+
+
+def plain_text(path: Path) -> dict:
+	"""What a language model reads of a document: {"ok", "text", "truncated"} (Markdown-like), or {"ok": False, "error"}."""
+	path = Path(path)
+	try:
+		if extension_of(path.name) == "pdf":
+			text = _pdf_text(path)
+			if not re.sub(r"\[Página \d+\]", "", text).strip():
+				return {"ok": False, "error": "El PDF no tiene texto: son imágenes escaneadas."}
+		else:
+			data = content(path)
+			if data["type"] == "none":
+				return {"ok": False, "error": data["error"]}
+			if data["type"] == "table":
+				text = "\n\n".join("\n".join(([f"## {s['name']}"] if s["name"] else []) + _table_lines(s["rows"])) for s in data["sheets"])
+			elif data["type"] == "slides":
+				text = "\n\n".join(f"## Diapositiva {n}\n" + "\n".join(lines) for n, lines in enumerate(data["slides"], 1))
+			elif data["type"] == "blocks":
+				marks = {"h1": "# ", "h2": "## ", "h3": "### ", "li": "- "}
+				text = "\n".join("\n".join(_table_lines(b["rows"])) if b["t"] == "table" else marks.get(b["t"], "") + b["x"] for b in data["blocks"])
+			else:
+				text = data["text"]
+				if "\x00" in text:
+					return {"ok": False, "error": "Ese archivo no es un documento de texto."}
+		return {"ok": True, "text": text[:MAX_PLAIN_CHARS], "truncated": len(text) > MAX_PLAIN_CHARS}
+	except Exception as exc:
+		return {"ok": False, "error": str(exc)[:200] or "No se pudo leer el documento."}
 
 
 def summary(path: Path) -> dict:
