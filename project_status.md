@@ -1,4 +1,4 @@
-# Project Status - sandbox-Python v0.1.3
+# Project Status - sandbox-Python v0.1.4
 
 ## Arquitectura: Arquitectura en Capas (biblioteca compartida)
 Código común de HackLM (montado en `backend/app/shared`) y del Sandbox (montado en `config/shared`). No conoce cuentas, base de datos ni el servidor que lo usa: cada proyecto pone su propio adaptador.
@@ -38,5 +38,5 @@ Reglas: Python ≥ 3.10; `media/` no importa nada de los proyectos; la web usa v
 - `web/playground/core.js` (`Playground.mount(host, config)`): Página, máquinas, modelos, guardado en el navegador y peticiones; cada proyecto le da sus direcciones.
 - `web/playground/chat.js`, `code.js`, `documents.js`, `studio.js`: Conversación, editor de proyectos, documentos y generación de imagen, vídeo, 3D y audio.
 - `web/playground/formats.js` (`PlaygroundFormats`): Markdown a DOM sin HTML, ZIP, Word, CSV y WAV de 16 kHz.
-- `common/runners/bench_playground.py`: Una generación con los cargadores de `bench_<grupo>.py`; lee la petición del JSON de `PLAYGROUND_ITEM`.
+- `common/runners/bench_playground.py`: Una generación con los cargadores de `bench_<grupo>.py`; lee la petición del JSON de `PLAYGROUND_ITEM` y cuenta cómo va en `PLAYGROUND_LIVE`.
 - `media/docs.py::plain_text(path)`: Texto de un documento para un modelo.

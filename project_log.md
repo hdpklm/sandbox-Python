@@ -44,3 +44,13 @@
 	- `bench_stt.py`: la salida se lee en UTF-8. `catalog.json` 2.3.6: `piper-tts` 1.3.0.
 	- `hf_download_files`: conserva los `.bin` de las carpetas sin `.safetensors`.
 	- `bench_playground.py::make_video`: con menos de 12 GB reparte el modelo entre la tarjeta y el equipo (90 s por clip).
+
+
+### 📝 Registro: [v0.1.4] - El generador del playground cuenta cómo va
+- **date-time**: 2027-01-02 16:36:23
+- **Problema**:
+	- Una generación no decía por qué paso iba.
+- **Causa**:
+	- Los programas de cada grupo apagan las barras de progreso, y lo que imprimen no sale de la caja hasta el final.
+- **Solución**:
+	- `bench_playground.py`: `Live` escribe fase y paso en el archivo `PLAYGROUND_LIVE`; `watch_bars` recoge las barras de tqdm (imagen, vídeo, 3D), `Watched` las de sd-cli y whisper-cli, y `tell_heard` las de faster-whisper. Sin esa variable no escribe nada.

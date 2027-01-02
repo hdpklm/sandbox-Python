@@ -8,9 +8,12 @@ import argparse
 import importlib.util
 import json
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,17 +32,120 @@ def group_program(group):
 	return module
 
 
+class Live:
+	"""How it goes, in the file the Sandbox reads each second (PLAYGROUND_LIVE): what is printed only leaves the Box at the end."""
+
+	def __init__(self, path):
+		now = time.time()
+		self.path, self.state, self.written = path, {"phase": "load", "began": now, "since": now}, 0
+
+	def phase(self, name):
+		now, before = time.time(), self.state
+		kept = {k: before[k] for k in ("began", "made_since", "first_end") if k in before}
+		self.state = {**kept, "phase": name, "since": now, **({"made_since": now} if name == "make" else {})}
+		self._write(True)
+
+	def bar(self, done, total, unit="step"):
+		if not total or self.state["phase"] != "make":
+			return
+		now, state = time.time(), self.state
+		if done < state.get("done", 0) or total != state.get("total"):
+			state.pop("done", None)
+		if "done" not in state:
+			state["bar_since"] = now
+		if done != state.get("done"):
+			state.update(done=done, total=total, unit=unit, at=now)
+		if done >= total:
+			state.setdefault("first_end", now)
+		self._write(done >= total)
+
+	def _write(self, now):
+		if not self.path or (not now and time.time() - self.written < 0.3):
+			return
+		for _try in range(10 if now else 1):
+			try:
+				with open(self.path + ".tmp", "w", encoding="utf-8") as f:
+					json.dump(self.state, f)
+				os.replace(self.path + ".tmp", self.path)
+				self.written = time.time()
+				return
+			except OSError:
+				# The Sandbox is reading it: a change of phase insists, a step leaves it for the next one.
+				time.sleep(0.02 if now else 0)
+
+
+LIVE = Live(os.environ.get("PLAYGROUND_LIVE", ""))
+
+
+def watch_bars():
+	"""Every progress bar of the libraries (all are tqdm's) tells Live instead of drawing itself."""
+	try:
+		from tqdm import std
+	except ImportError:
+		return
+
+	def display(bar, msg=None, pos=None):
+		if msg is None:
+			LIVE.bar(bar.n, bar.total)
+		return True
+	std.tqdm.display = display
+	try:
+		from diffusers import DiffusionPipeline
+	except Exception:
+		return
+	# The programs of the groups switch the bars off, so they do not spend time while measuring.
+	DiffusionPipeline.set_progress_bar_config = lambda self, **config: None
+
+
+class Watched:
+	"""subprocess for the programs of the groups: the same run(), following what the program prints. found(line) -> (done, total) or None."""
+
+	def __init__(self, found, unit, more=()):
+		self.found, self.unit, self.more = found, unit, list(more)
+
+	def __getattr__(self, name):
+		return getattr(subprocess, name)
+
+	def run(self, args, cwd=None, **_options):
+		process = subprocess.Popen([*args, *self.more], cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT if self.unit == "step" else subprocess.PIPE)
+		errors = []
+
+		def follow(pipe, kept):
+			line = b""
+			while True:
+				piece = pipe.read1(4096)
+				if not piece:
+					break
+				kept.append(piece)
+				*lines, line = re.split(rb"[\r\n]", line + piece)
+				for text in lines:
+					told = self.found(text.decode("utf-8", "replace"))
+					if told:
+						LIVE.bar(*told, self.unit)
+		out = []
+		other = threading.Thread(target=follow, args=(process.stderr, errors), daemon=True) if process.stderr else None
+		if other:
+			other.start()
+		follow(process.stdout, out)
+		code = process.wait()
+		if other:
+			other.join(10)
+		return subprocess.CompletedProcess(args, code, *(b"".join(x).decode("utf-8", "replace") for x in (out, errors)))
+
+
 class Timer:
 	"""[ITEM] .. [ITEM_DONE] bound the generation: the Sandbox limits its time, and loading the model does not count."""
 
 	def __enter__(self):
 		print("[ITEM]", flush=True)
+		LIVE.phase("make")
 		self.start = time.perf_counter()
 		return self
 
 	def __exit__(self, *_error):
 		self.seconds = time.perf_counter() - self.start
 		print("[ITEM_DONE]", flush=True)
+		LIVE.phase("save")
 
 
 def picture(path, mode):
@@ -112,9 +218,17 @@ def make_image_sd_cpp(program, model, item, size):
 		command[command.index("--seed") + 1] = str(item["seed"])
 		return command
 	program.command = with_seed
+
+	def step(line):
+		# "|=====>    | 3/20 - 1.20s/it": it draws the same bar while it reads the model, with another total.
+		found = re.search(r"\|\s*(\d+)/(\d+)\s+-\s", line)
+		return (int(found.group(1)), int(found.group(2))) if found and int(found.group(2)) == options["steps"] else None
+	program.subprocess = Watched(step, "step")
 	work = tempfile.mkdtemp(prefix="sdcpp_")
 	try:
+		LIVE.phase("make")
 		seconds = program.generate(exe, model, options, 1, work, os.environ.get("BENCH_DEVICE", ""))
+		LIVE.phase("save")
 		made = program.images_in(work)
 		if not made:
 			raise RuntimeError("sd-cli no dejó ninguna imagen.")
@@ -197,13 +311,34 @@ def make_speech(program, model, item):
 	return timer.seconds
 
 
+def tell_heard():
+	"""faster-whisper gives the phrases as it hears them: each one says up to which second it got."""
+	from faster_whisper import WhisperModel
+	plain = WhisperModel.transcribe
+
+	def transcribe(self, *args, **options):
+		phrases, info = plain(self, *args, **options)
+
+		def told():
+			for phrase in phrases:
+				LIVE.bar(min(phrase.end, info.duration), info.duration, "second")
+				yield phrase
+		return told(), info
+	WhisperModel.transcribe = transcribe
+
+
 def make_transcription(program, model, item):
 	if not item.get("input"):
 		raise RuntimeError("Adjunta o graba el audio que quieres transcribir.")
 	lang = item.get("lang") or ""
 	if os.path.basename(model).lower().startswith("ggml-"):
+		def heard(line):
+			found = re.search(r"progress\s*=\s*(\d+)%", line)
+			return (int(found.group(1)), 100) if found else None
+		program.subprocess = Watched(heard, "second", ["-pp"])
 		transcribe = program.whisper_cpp(model, lang or "auto")
 	else:
+		tell_heard()
 		# The loader tries the GPU with a recording: the short sample, so the user's own is transcribed only once.
 		sample = os.path.join(HERE, "samples", "en.wav")
 		transcribe = program.faster_whisper(model, lang or None, sample if os.path.isfile(sample) else item["input"])
@@ -229,6 +364,8 @@ def main():
 	with open(os.environ["PLAYGROUND_ITEM"], encoding="utf-8") as f:
 		item = json.load(f)
 	item["seed"] = int(item.get("seed") or 0)
+	LIVE.phase("load")
+	watch_bars()
 	seconds = MAKERS[args.benchmark](group_program(args.benchmark), args.model, item)
 	if not os.path.isfile(os.path.join(OUTPUT_DIR, "outputs.json")):
 		raise RuntimeError("Se generó, pero no se pudo guardar el resultado.")
