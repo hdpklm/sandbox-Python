@@ -124,6 +124,9 @@ def make_image_sd_cpp(program, model, item, size):
 		shutil.rmtree(work, ignore_errors=True)
 
 
+SMALL_CARD = 12 * 1024 ** 3
+
+
 def make_video(program, model, item):
 	family = program.family_of(model)
 	width, height, frames = program.plan(family, f"{item.get('seconds') or 2} s · {item.get('size') or ''}")
@@ -136,6 +139,13 @@ def make_video(program, model, item):
 	import torch
 	cuda = torch.cuda.is_available()
 	pipe, split = program.load(program.repo_id(model), family, torch, cuda)
+	if cuda and not split and torch.cuda.get_device_properties(0).total_memory < SMALL_CARD:
+		# Windows lends the card memory of the computer instead of failing, and a clip takes 9 minutes instead of 90 seconds.
+		pipe.to("cpu")
+		torch.cuda.empty_cache()
+		pipe.enable_model_cpu_offload()
+		pipe.enable_vae_slicing()
+		split = True
 	options = {"width": width, "height": height, "num_frames": frames, "num_inference_steps": item.get("steps") or program.DEFAULT_STEPS, "output_type": "np"}
 	if family.get("image"):
 		options["decode_chunk_size"] = 4

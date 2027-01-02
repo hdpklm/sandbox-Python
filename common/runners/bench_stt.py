@@ -112,7 +112,7 @@ def whisper_cpp(model, lang):
 		raise RuntimeError("whisper.cpp no tiene whisper-cli en su carpeta: instala la versión compilada del motor.")
 
 	def run(wav):
-		out = subprocess.run([exe, "-m", model, "-f", wav, "-l", lang, "-nt", "-np"], capture_output=True, text=True, cwd=os.path.dirname(exe))
+		out = subprocess.run([exe, "-m", model, "-f", wav, "-l", lang, "-nt", "-np"], capture_output=True, encoding="utf-8", errors="replace", cwd=os.path.dirname(exe))
 		if out.returncode != 0:
 			raise RuntimeError("whisper-cli falló: " + (out.stderr or out.stdout)[-300:])
 		return out.stdout

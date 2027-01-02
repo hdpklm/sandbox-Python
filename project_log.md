@@ -30,3 +30,17 @@
 	- El Sandbox tenía uno propio, solo suyo, y HackLM ninguno.
 - **Solución**:
 	- `web/playground/` (interfaz), `common/runners/bench_playground.py` (generación) y `media/docs.py::plain_text` (texto de los adjuntos).
+
+
+### 📝 Registro: [v0.1.3] - Tildes de Whisper, voz en Windows y vídeo con poca tarjeta
+- **date-time**: 2027-01-01 18:23:29
+- **Problema**:
+	- En Windows, las transcripciones salían con las tildes rotas («sÃ¡bados») y Piper no se podía instalar.
+	- Algunos modelos se descargaban sin sus pesos y un clip tardaba 9 minutos en una tarjeta de 8 GB.
+- **Causa**:
+	- La salida de `whisper-cli` se leía con la codificación del sistema; Piper 1.2 no tiene versión para Windows.
+	- `hf_download_files` quitaba los `.bin` aunque no hubiera `.safetensors`; Windows presta memoria del equipo a la tarjeta en vez de dar error.
+- **Solución**:
+	- `bench_stt.py`: la salida se lee en UTF-8. `catalog.json` 2.3.6: `piper-tts` 1.3.0.
+	- `hf_download_files`: conserva los `.bin` de las carpetas sin `.safetensors`.
+	- `bench_playground.py::make_video`: con menos de 12 GB reparte el modelo entre la tarjeta y el equipo (90 s por clip).

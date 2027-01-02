@@ -1,4 +1,4 @@
-# Project Status - sandbox-Python v0.1.2
+# Project Status - sandbox-Python v0.1.3
 
 ## Arquitectura: Arquitectura en Capas (biblioteca compartida)
 Código común de HackLM (montado en `backend/app/shared`) y del Sandbox (montado en `config/shared`). No conoce cuentas, base de datos ni el servidor que lo usa: cada proyecto pone su propio adaptador.

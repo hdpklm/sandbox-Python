@@ -242,11 +242,13 @@ def hf_download_files(files):
 	if "model_index.json" not in names:
 		return names
 	has_fp16 = {n.replace(".fp16.", ".") for n in names if ".fp16." in n}
+	# Some repos only have their weights as .bin: without them the download looks complete and nothing can be loaded.
+	light = {os.path.dirname(n) for n in names if n.endswith(".safetensors") and "/" in n}
 	keep = []
 	for name in names:
 		if "/" not in name and name.endswith(".safetensors"):
 			continue
-		if name.endswith(HEAVY_DUPLICATES):
+		if name.endswith(HEAVY_DUPLICATES) and not (name.endswith(".bin") and "/" in name and os.path.dirname(name) not in light):
 			continue
 		if name in has_fp16:
 			continue
